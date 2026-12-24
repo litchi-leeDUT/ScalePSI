@@ -1,0 +1,14 @@
+{
+  "baseline": "sh-doprf-ccs26-circuit-psi",
+  "candidate": "scalepsi-full",
+  "n": 65536,
+  "overlap": 32768,
+  "keyBits": 127,
+  "securityBits": 128,
+  "threads": 1,
+  "profile": "LAN",
+  "trials": 5,
+  "minReduction": 0.45,
+  "maxBytesRatio": 1.1,
+  "maxTimeRatio": 1.1
+}

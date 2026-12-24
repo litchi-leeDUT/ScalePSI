@@ -1,0 +1,109 @@
+{
+  "hash": "23cc55c65fb3beabea78f9e81f0aa0e37e32291fbbb804336faa497d355cbb04",
+  "windows": 1048,
+  "blocks": 1971,
+  "ids": 3562,
+  "roles": {
+    "A": {
+      "one": 227,
+      "two": 9,
+      "honestRows": 402510383
+    },
+    "B": {
+      "one": 1730,
+      "two": 5,
+      "honestRows": 76451489
+    }
+  },
+  "shared": {
+    "k/B": {
+      "H": "A",
+      "blocks": 217,
+      "first": 0,
+      "last": 311,
+      "windows": 217
+    },
+    "k/A": {
+      "H": "B",
+      "blocks": 141,
+      "first": 118,
+      "last": 374,
+      "windows": 141
+    },
+    "old/beta": {
+      "H": "A",
+      "blocks": 9,
+      "first": 209,
+      "last": 217,
+      "windows": 9
+    },
+    "old/alpha": {
+      "H": "B",
+      "blocks": 5,
+      "first": 236,
+      "last": 240,
+      "windows": 5
+    },
+    "omega/B": {
+      "H": "A",
+      "blocks": 9,
+      "first": 240,
+      "last": 901,
+      "windows": 3
+    },
+    "omega/A": {
+      "H": "B",
+      "blocks": 5,
+      "first": 242,
+      "last": 901,
+      "windows": 3
+    }
+  },
+  "tagChecks": 1076816,
+  "translationChecks": 1971,
+  "consumedBeforeRestrictions": 31481,
+  "portEndExclusive": 31501,
+  "pools": [
+    {
+      "id": "old",
+      "H": "A",
+      "kind": "input",
+      "n": 65536
+    },
+    {
+      "id": "old",
+      "H": "A",
+      "kind": "upper",
+      "n": 66048
+    },
+    {
+      "id": "old",
+      "H": "A",
+      "kind": "kernel",
+      "n": 585648
+    },
+    {
+      "id": "old",
+      "H": "B",
+      "kind": "input",
+      "n": 65536
+    },
+    {
+      "id": "old",
+      "H": "B",
+      "kind": "upper",
+      "n": 65536
+    },
+    {
+      "id": "old",
+      "H": "B",
+      "kind": "kernel",
+      "n": 585648
+    }
+  ],
+  "nonalignedROTBlockStarts": {
+    "old": 510,
+    "new": 30
+  },
+  "note": "Cursor and address checks use complete frozen dimensions. Translation fixtures use one row per block. No network or full tree expansion."
+}

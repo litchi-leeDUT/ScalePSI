@@ -1,0 +1,39 @@
+{
+  "threads": 8,
+  "abl1_shared_coeffs": {
+    "shared_KD_coeff_bytes": 3751936,
+    "unshared_ND_coeff_bytes": 241999872,
+    "coeff_reduction_x": 64.500,
+    "shared_total_online_bytes": 14867980,
+    "unshared_total_online_bytes": 253115916,
+    "online_reduction_x": 17.024,
+    "shared_eval_ms": 23.623,
+    "unshared_eval_ms": 21.907
+  },
+  "abl2_poly_checks_vs_full_trace": {
+    "ours_proof_payload_bytes": 397328,
+    "ours_response_bytes": 1632,
+    "full_trace_qs_wire_bytes": 241999904,
+    "wire_reduction_x": 609.068,
+    "full_trace_qs_prover_ms": 29.415,
+    "full_trace_qs_verifier_ms": 25.429
+  },
+  "abl4_lagrange_progression_n65536": {
+    "naive_O_n2_ms": 5501.327,
+    "dual_tree_uncached_ms": 564.794,
+    "single_tree_uncached_ms": 367.125,
+    "ours_cached_inv_ms": 267.390,
+    "speedup_vs_naive_x": 20.574
+  },
+  "abl5a_bit_trees_262144": [
+    {"strategy": "Dense (no tree)", "trees": 0, "bytes": 4194304, "ms": 0.337},
+    {"strategy": "10-tree (depth 13/12)", "trees": 10, "bytes": 300320, "ms": 56.219},
+    {"strategy": "13-tree (depth 10/9, Ours)", "trees": 13, "bytes": 398696, "ms": 7.880},
+    {"strategy": "16-tree (depth 8)", "trees": 16, "bytes": 497072, "ms": 2.809}
+  ],
+  "abl5b_field_window_cap_262145": [
+    {"cap": 50000,  "blocks": 6, "bytes": 4073967, "ms": 185.196},
+    {"cap": 131072, "blocks": 3, "bytes": 4003071, "ms": 206.065},
+    {"cap": 262144, "blocks": 2, "bytes": 3979439, "ms": 236.520}
+  ]
+}

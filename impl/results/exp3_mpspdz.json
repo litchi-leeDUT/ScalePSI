@@ -1,0 +1,41 @@
+[
+{
+  "protocol": "MP-SPDZ MASCOT (2PC Malicious, 128-bit field, 32-bit keys, Oblivious Radix Sort)",
+  "n": 64,
+  "online_s": 0.222616,
+  "online_mb_per_party": 4.81498,
+  "online_mb_total": 9.63,
+  "online_rounds": 2695,
+  "offline_s": 36.5263,
+  "offline_mb_per_party": 4931.83,
+  "offline_mb_total": 9863.66,
+  "offline_rounds": 5518,
+  "total_s": 36.7721,
+  "global_sent_mb": 9873.3,
+  "threshold_bit": 1
+},
+{
+  "protocol": "MP-SPDZ MASCOT (2PC Malicious, 128-bit field, 32-bit keys, Oblivious Radix Sort)",
+  "n": 128,
+  "online_s": 0.355413,
+  "online_mb_per_party": 10.736,
+  "online_mb_total": 21.472,
+  "online_rounds": 3215,
+  "offline_s": 77.7327,
+  "offline_mb_per_party": 10474.3,
+  "offline_mb_total": 20948.6,
+  "offline_rounds": 11654,
+  "total_s": 78.0956,
+  "global_sent_mb": 20970.0,
+  "threshold_bit": 1
+},
+{
+  "protocol": "MP-SPDZ MASCOT (2PC Malicious, Oblivious Radix Sort)",
+  "n": 1024,
+  "time_s": 1889.02,
+  "p0_sent_mb": 333667.0,
+  "rounds": 1130545,
+  "global_sent_mb": 667335.0,
+  "threshold_bit": 1
+}
+]

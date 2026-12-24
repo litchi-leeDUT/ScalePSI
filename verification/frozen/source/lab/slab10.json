@@ -1,0 +1,657 @@
+{
+  "node": "v24.8.0",
+  "platform": "win32",
+  "scope": "synthetic main fields only, same host workers",
+  "runs": [
+    {
+      "id": "A:50000",
+      "base": "cd035d4479c0ee1f5b5286ef23f1a058a6aa3ceec5bb58ed0b8ae5739fb0a208",
+      "checked": 262145,
+      "external": 12582992,
+      "sides": [
+        {
+          "role": "A",
+          "sid": "35c0833bd3be868751adb6e36a14eadbf9fd175603e083ac516f27e193de0b86",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 2069400,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8691176,
+                "external": 3150870,
+                "arrayBuffers": 36697,
+                "sharedRss": 73494528
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "034310f00a74a6ee4393bad02551957603016946032ce7abf10d4a8f5c648ec6",
+              "rx": "732c5c1d9bd2fee6659817f2ec0ceed84e9777f48379d3d44ec283b963fd963b"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 23125248000,
+              "userUs": 12469000,
+              "systemUs": 765000,
+              "high": {
+                "heapUsed": 52733720,
+                "external": 26191115,
+                "arrayBuffers": 23304498,
+                "sharedRss": 538087424
+              },
+              "samples": 178,
+              "sent": 4054453,
+              "received": 100686,
+              "tx": "3747410b9983cbec985a10004878be2aac0dcd58ddc47cb3124d76fef4225932",
+              "rx": "7b51e74e16ac9216ea5d9a93c2d403fa1f198b439a62382fb85d85bdc556d8a8"
+            }
+          ],
+          "transcript": "6c3725b7a7eecff5d49b2c2c0635088c189fdfae1822995ff1554ce94a7f59f1",
+          "layout": "fc42a299d3af76ecee08131dca8367ebb0be0698c48c7b4b7086cb26a6d81089",
+          "stage": {
+            "cap": 8388608,
+            "planned": 8388640,
+            "peak": 8000000,
+            "live": 0,
+            "stored": 6,
+            "replayed": 6,
+            "wiped": 8388640,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 8388640,
+            "peak": 8388640,
+            "live": 0,
+            "used": 262145,
+            "wiped": 8388640,
+            "state": "closed"
+          },
+          "refused": null
+        },
+        {
+          "role": "B",
+          "sid": "35c0833bd3be868751adb6e36a14eadbf9fd175603e083ac516f27e193de0b86",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1296600,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 9656040,
+                "external": 3150870,
+                "arrayBuffers": 36697,
+                "sharedRss": 73494528
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "732c5c1d9bd2fee6659817f2ec0ceed84e9777f48379d3d44ec283b963fd963b",
+              "rx": "034310f00a74a6ee4393bad02551957603016946032ce7abf10d4a8f5c648ec6"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 23126104400,
+              "userUs": 11079000,
+              "systemUs": 484000,
+              "high": {
+                "heapUsed": 78064960,
+                "external": 74167944,
+                "arrayBuffers": 70338189,
+                "sharedRss": 538099712
+              },
+              "samples": 178,
+              "sent": 100686,
+              "received": 4054453,
+              "tx": "7b51e74e16ac9216ea5d9a93c2d403fa1f198b439a62382fb85d85bdc556d8a8",
+              "rx": "3747410b9983cbec985a10004878be2aac0dcd58ddc47cb3124d76fef4225932"
+            }
+          ],
+          "transcript": "6c3725b7a7eecff5d49b2c2c0635088c189fdfae1822995ff1554ce94a7f59f1",
+          "layout": "fc42a299d3af76ecee08131dca8367ebb0be0698c48c7b4b7086cb26a6d81089",
+          "stage": {
+            "cap": 8388608,
+            "planned": 4194320,
+            "peak": 4000000,
+            "live": 0,
+            "stored": 6,
+            "replayed": 6,
+            "wiped": 4194320,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 4194320,
+            "peak": 4194320,
+            "live": 0,
+            "used": 262145,
+            "wiped": 4194320,
+            "state": "closed"
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "id": "A:262144",
+      "base": "b3c2de142132863c00a4d9a3a70783eee3ba096d38698c6060358040b3508537",
+      "checked": 262145,
+      "external": 12582992,
+      "sides": [
+        {
+          "role": "A",
+          "sid": "a1037dd247d76127e36709b3654e26c1d3676a46e9bf9404cb200a397f19a2b8",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1622900,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8332896,
+                "external": 3137786,
+                "arrayBuffers": 23613,
+                "sharedRss": 403955712
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "4aa1d10be75f072f3fb28243b0f8fd34a3e3ee31159927218179eabd6ffd7991",
+              "rx": "01b7f89502d1d54a395087bfe163bd86b6a6a76f98c49b711ec74f6b16272e50"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 21736352300,
+              "userUs": 12172000,
+              "systemUs": 453000,
+              "high": {
+                "heapUsed": 79886808,
+                "external": 48548078,
+                "arrayBuffers": 49411491,
+                "sharedRss": 507379712
+              },
+              "samples": 66,
+              "sent": 3973081,
+              "received": 33650,
+              "tx": "644bf7a28b4d6831e3eff324ba59ca25c57944818eb34f7e1a8db9374ce72b94",
+              "rx": "967f0d154c80701ff78aa1a9cb923147a4136fd93d8f2c0234486bea1759f33c"
+            }
+          ],
+          "transcript": "b105b846b7013384330a757fe5934a9ef51d5c0a67ffae9357afcaf22dde2bbf",
+          "layout": "5ab1907b5a2c9e9778e2a738e59743c461ab83212f0eb441906d2203c5a8e839",
+          "stage": {
+            "cap": 8388608,
+            "planned": 8388640,
+            "peak": 8388608,
+            "live": 0,
+            "stored": 2,
+            "replayed": 2,
+            "wiped": 8388640,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 8388640,
+            "peak": 8388640,
+            "live": 0,
+            "used": 262145,
+            "wiped": 8388640,
+            "state": "closed"
+          },
+          "refused": null
+        },
+        {
+          "role": "B",
+          "sid": "a1037dd247d76127e36709b3654e26c1d3676a46e9bf9404cb200a397f19a2b8",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1286600,
+              "userUs": 15000,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8936744,
+                "external": 3137786,
+                "arrayBuffers": 23613,
+                "sharedRss": 403951616
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "01b7f89502d1d54a395087bfe163bd86b6a6a76f98c49b711ec74f6b16272e50",
+              "rx": "4aa1d10be75f072f3fb28243b0f8fd34a3e3ee31159927218179eabd6ffd7991"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 21736424100,
+              "userUs": 10594000,
+              "systemUs": 328000,
+              "high": {
+                "heapUsed": 106175968,
+                "external": 73723148,
+                "arrayBuffers": 66711233,
+                "sharedRss": 507379712
+              },
+              "samples": 66,
+              "sent": 33650,
+              "received": 3973081,
+              "tx": "967f0d154c80701ff78aa1a9cb923147a4136fd93d8f2c0234486bea1759f33c",
+              "rx": "644bf7a28b4d6831e3eff324ba59ca25c57944818eb34f7e1a8db9374ce72b94"
+            }
+          ],
+          "transcript": "b105b846b7013384330a757fe5934a9ef51d5c0a67ffae9357afcaf22dde2bbf",
+          "layout": "5ab1907b5a2c9e9778e2a738e59743c461ab83212f0eb441906d2203c5a8e839",
+          "stage": {
+            "cap": 8388608,
+            "planned": 4194320,
+            "peak": 4194304,
+            "live": 0,
+            "stored": 2,
+            "replayed": 2,
+            "wiped": 4194320,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 4194320,
+            "peak": 4194320,
+            "live": 0,
+            "used": 262145,
+            "wiped": 4194320,
+            "state": "closed"
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "id": "B:262144",
+      "base": "1180494fbc54230441d5d60469d816db04788fe51be803b744c12202a8228dab",
+      "checked": 262145,
+      "external": 12582992,
+      "sides": [
+        {
+          "role": "A",
+          "sid": "d12bd553d33ab29d495ac0e96f50af00efd7ae456040d22f0d60e3fff205c779",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1954900,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8283800,
+                "external": 3137786,
+                "arrayBuffers": 23613,
+                "sharedRss": 447356928
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "33dbb3c75a90eda0021553880656a8a5c7faac66899f69c26d94d0605bdecfa1",
+              "rx": "98e43a78562bfc9664e4b6aa8cd285cdbae093d329ea19ecb4b25426fa5ad76f"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 21401340300,
+              "userUs": 10422000,
+              "systemUs": 297000,
+              "high": {
+                "heapUsed": 107936672,
+                "external": 44354850,
+                "arrayBuffers": 37342963,
+                "sharedRss": 495661056
+              },
+              "samples": 66,
+              "sent": 33738,
+              "received": 3972993,
+              "tx": "454177e00787c1ad5ad6f3c36e586773574dc5591f189637d67e6d113413dcab",
+              "rx": "4b0e9fb69c5d8cb8c23646fef09bd453f813c80574740d5bdcccb43ca3886457"
+            }
+          ],
+          "transcript": "66c56af6eadb930ea19c3322e896238410bbe74c8dec39b1a548cbedd66b853c",
+          "layout": "1dd0cdd47720bd99d408fe906a9d5b26a2bac9feae72efb9cf8623f8dcfba76e",
+          "stage": {
+            "cap": 8388608,
+            "planned": 4194320,
+            "peak": 4194304,
+            "live": 0,
+            "stored": 2,
+            "replayed": 2,
+            "wiped": 4194320,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 4194320,
+            "peak": 4194320,
+            "live": 0,
+            "used": 262145,
+            "wiped": 4194320,
+            "state": "closed"
+          },
+          "refused": null
+        },
+        {
+          "role": "B",
+          "sid": "d12bd553d33ab29d495ac0e96f50af00efd7ae456040d22f0d60e3fff205c779",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1292900,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8909552,
+                "external": 3137786,
+                "arrayBuffers": 23613,
+                "sharedRss": 447356928
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "98e43a78562bfc9664e4b6aa8cd285cdbae093d329ea19ecb4b25426fa5ad76f",
+              "rx": "33dbb3c75a90eda0021553880656a8a5c7faac66899f69c26d94d0605bdecfa1"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 21401363400,
+              "userUs": 12172000,
+              "systemUs": 406000,
+              "high": {
+                "heapUsed": 79909808,
+                "external": 48548102,
+                "arrayBuffers": 49411399,
+                "sharedRss": 495661056
+              },
+              "samples": 66,
+              "sent": 3972993,
+              "received": 33738,
+              "tx": "4b0e9fb69c5d8cb8c23646fef09bd453f813c80574740d5bdcccb43ca3886457",
+              "rx": "454177e00787c1ad5ad6f3c36e586773574dc5591f189637d67e6d113413dcab"
+            }
+          ],
+          "transcript": "66c56af6eadb930ea19c3322e896238410bbe74c8dec39b1a548cbedd66b853c",
+          "layout": "1dd0cdd47720bd99d408fe906a9d5b26a2bac9feae72efb9cf8623f8dcfba76e",
+          "stage": {
+            "cap": 8388608,
+            "planned": 8388640,
+            "peak": 8388608,
+            "live": 0,
+            "stored": 2,
+            "replayed": 2,
+            "wiped": 8388640,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 8388640,
+            "peak": 8388640,
+            "live": 0,
+            "used": 262145,
+            "wiped": 8388640,
+            "state": "closed"
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "id": "B:50000",
+      "base": "2a11b5d5d4895c4fe7344c818fc26f0b12d3a911661136cd1ca0ebcbf3d56433",
+      "checked": 262145,
+      "external": 12582992,
+      "sides": [
+        {
+          "role": "A",
+          "sid": "2e999c91ba7dcff4b6466949355be1dc15dde53ce80eb159179acca25453bd63",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 2016900,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8675304,
+                "external": 3150870,
+                "arrayBuffers": 36697,
+                "sharedRss": 449257472
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "a87a32bb82f880e6cfab85b94d52d3fbebd1aa2687f3369b9fb2f73e87cb4032",
+              "rx": "98893ce5351437b52a9cd69718c005bb0070552fccff730cb7212f58d96f2ba7"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 22286067700,
+              "userUs": 10953000,
+              "systemUs": 203000,
+              "high": {
+                "heapUsed": 84450536,
+                "external": 74866774,
+                "arrayBuffers": 71037019,
+                "sharedRss": 602505216
+              },
+              "samples": 178,
+              "sent": 100774,
+              "received": 4054365,
+              "tx": "7d8bbda0d2201f47fde8b825c6f76209f9c65ffa2c48c7fdd38a182575a3df96",
+              "rx": "9e513d7f29cff29251aebbae7deb98d43cbe7e37d8dcead44646984078be74be"
+            }
+          ],
+          "transcript": "53eb7a12b5b894e8214562da854ead35cb352a1069a585b053840fe2cfb7c313",
+          "layout": "9c9f5f850a0d44cb576ed3e63a13818227663dbbb214cd95239e94f0d599bcec",
+          "stage": {
+            "cap": 8388608,
+            "planned": 4194320,
+            "peak": 4000000,
+            "live": 0,
+            "stored": 6,
+            "replayed": 6,
+            "wiped": 4194320,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 4194320,
+            "peak": 4194320,
+            "live": 0,
+            "used": 262145,
+            "wiped": 4194320,
+            "state": "closed"
+          },
+          "refused": null
+        },
+        {
+          "role": "B",
+          "sid": "2e999c91ba7dcff4b6466949355be1dc15dde53ce80eb159179acca25453bd63",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1465900,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 9691040,
+                "external": 3150870,
+                "arrayBuffers": 36697,
+                "sharedRss": 449253376
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "98893ce5351437b52a9cd69718c005bb0070552fccff730cb7212f58d96f2ba7",
+              "rx": "a87a32bb82f880e6cfab85b94d52d3fbebd1aa2687f3369b9fb2f73e87cb4032"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 22286135500,
+              "userUs": 12484000,
+              "systemUs": 500000,
+              "high": {
+                "heapUsed": 51289504,
+                "external": 26398709,
+                "arrayBuffers": 23511977,
+                "sharedRss": 602505216
+              },
+              "samples": 178,
+              "sent": 4054365,
+              "received": 100774,
+              "tx": "9e513d7f29cff29251aebbae7deb98d43cbe7e37d8dcead44646984078be74be",
+              "rx": "7d8bbda0d2201f47fde8b825c6f76209f9c65ffa2c48c7fdd38a182575a3df96"
+            }
+          ],
+          "transcript": "53eb7a12b5b894e8214562da854ead35cb352a1069a585b053840fe2cfb7c313",
+          "layout": "9c9f5f850a0d44cb576ed3e63a13818227663dbbb214cd95239e94f0d599bcec",
+          "stage": {
+            "cap": 8388608,
+            "planned": 8388640,
+            "peak": 8000000,
+            "live": 0,
+            "stored": 6,
+            "replayed": 6,
+            "wiped": 8388640,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 8388640,
+            "peak": 8388640,
+            "live": 0,
+            "used": 262145,
+            "wiped": 8388640,
+            "state": "closed"
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "id": "A:stop",
+      "base": "b617d763d18068f0b18b0ac975572fbb415370054c1a75bddcc9db6e88b406be",
+      "checked": 0,
+      "external": 0,
+      "sides": [
+        {
+          "role": "A",
+          "sid": "06e48c73d63ef439864ddc7c4c8920d2edab14e6db3eb750b657d0ee1c3c2fa9",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1367000,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8513328,
+                "external": 3137786,
+                "arrayBuffers": 23613,
+                "sharedRss": 432234496
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "421bc7d44ef2ac9cd7e8d53fd3229c45b625a7cf733ed090744a4b88b361e3ec",
+              "rx": "64db4734e59d6028e86dd6ba004ec4a7e86600bd8f8420ddad24f74deec4c297"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 500756900,
+              "userUs": 313000,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 13040248,
+                "external": 3381777,
+                "arrayBuffers": 266863,
+                "sharedRss": 443318272
+              },
+              "samples": 64,
+              "sent": 40907,
+              "received": 33606,
+              "tx": "258310fcc060199155e2117f6a2b5e8cd0f5be9275d63bf9e8326132c15a3621",
+              "rx": "1a2c1ad00269e4d3daa2130148a2570340c2dc086558afc266098e446cce30e4"
+            }
+          ],
+          "transcript": "53a31277340c7351b4f53298f072920cc86be7c6c6aa5540284190a0cf8eeecd",
+          "layout": "ed402be8b6768ed7a1a17e3c9b72449b50df3e4d0dd84f67d2c6cf41769c43f5",
+          "stage": {
+            "cap": 64,
+            "planned": 96,
+            "peak": 64,
+            "live": 0,
+            "stored": 2,
+            "replayed": 1,
+            "wiped": 96,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 96,
+            "peak": 64,
+            "live": 0,
+            "used": 0,
+            "wiped": 64,
+            "state": "closed"
+          },
+          "refused": "joint opening"
+        },
+        {
+          "role": "B",
+          "sid": "06e48c73d63ef439864ddc7c4c8920d2edab14e6db3eb750b657d0ee1c3c2fa9",
+          "steps": [
+            {
+              "phase": "setup",
+              "elapsedNs": 1257700,
+              "userUs": 0,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 8927648,
+                "external": 3137786,
+                "arrayBuffers": 23613,
+                "sharedRss": 432226304
+              },
+              "samples": 6,
+              "sent": 138,
+              "received": 138,
+              "tx": "64db4734e59d6028e86dd6ba004ec4a7e86600bd8f8420ddad24f74deec4c297",
+              "rx": "421bc7d44ef2ac9cd7e8d53fd3229c45b625a7cf733ed090744a4b88b361e3ec"
+            },
+            {
+              "phase": "correlation",
+              "elapsedNs": 500827800,
+              "userUs": 297000,
+              "systemUs": 0,
+              "high": {
+                "heapUsed": 13893232,
+                "external": 3430304,
+                "arrayBuffers": 313506,
+                "sharedRss": 443318272
+              },
+              "samples": 64,
+              "sent": 33606,
+              "received": 40907,
+              "tx": "1a2c1ad00269e4d3daa2130148a2570340c2dc086558afc266098e446cce30e4",
+              "rx": "258310fcc060199155e2117f6a2b5e8cd0f5be9275d63bf9e8326132c15a3621"
+            }
+          ],
+          "transcript": "53a31277340c7351b4f53298f072920cc86be7c6c6aa5540284190a0cf8eeecd",
+          "layout": "ed402be8b6768ed7a1a17e3c9b72449b50df3e4d0dd84f67d2c6cf41769c43f5",
+          "stage": {
+            "cap": 64,
+            "planned": 48,
+            "peak": 32,
+            "live": 0,
+            "stored": 2,
+            "replayed": 1,
+            "wiped": 48,
+            "windows": 2
+          },
+          "bank": {
+            "bytes": 48,
+            "peak": 32,
+            "live": 0,
+            "used": 0,
+            "wiped": 32,
+            "state": "closed"
+          },
+          "refused": "joint opening"
+        }
+      ]
+    }
+  ]
+}

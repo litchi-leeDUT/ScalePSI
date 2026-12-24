@@ -1,0 +1,228 @@
+{
+  "alice": {
+    "role": "A",
+    "mode": "full",
+    "schedule": "parallel",
+    "n": 65536,
+    "K": 1024,
+    "N": 66048,
+    "D": 229,
+    "overlap": 128,
+    "threads": 8,
+    "fault": "none",
+    "aborted": false,
+    "abort_msg": "",
+    "verified": true,
+    "peak_rss_mb": 2878.426,
+    "offline_ms": 137049.898,
+    "offline_sent_bytes": 2786572331,
+    "offline_recv_bytes": 1025933023,
+    "offline_rounds": 1554,
+    "online_ms": 1972.45,
+    "online_sent_bytes": 6202468,
+    "online_recv_bytes": 8665332,
+    "online_rounds": 40,
+    "online_breakdown_ms": {
+      "cuckoo": 4.627,
+      "lagrange": 507.863,
+      "bucket_poly": 0.0,
+      "eval_nd": 302.318,
+      "proof_eval": 122.977
+    },
+    "downstream": {
+      "kind": "threshold",
+      "ms": 118.693,
+      "bytes": 45252,
+      "rounds": 186,
+      "threshold_bit": 1,
+      "weighted_sum": 0
+    },
+    "stages": [
+      {
+        "name": "Stage1_Registration",
+        "sent": 10916480,
+        "recv": 10647587,
+        "frames": 62,
+        "rounds": 49,
+        "ms": 652.643
+      },
+      {
+        "name": "Stage2_WindowsRestrictions",
+        "sent": 18535686,
+        "recv": 15875695,
+        "frames": 92,
+        "rounds": 74,
+        "ms": 3971.224
+      },
+      {
+        "name": "Stage3_ProductsRouting",
+        "sent": 2757120165,
+        "recv": 999409741,
+        "frames": 7256,
+        "rounds": 1431,
+        "ms": 132426.031
+      },
+      {
+        "name": "Stage4_InputHash",
+        "sent": 1048676,
+        "recv": 1048676,
+        "frames": 6,
+        "rounds": 3,
+        "ms": 36.576
+      },
+      {
+        "name": "Stage5_RouteWitness",
+        "sent": 3310700,
+        "recv": 5849144,
+        "frames": 3,
+        "rounds": 1,
+        "ms": 911.317
+      },
+      {
+        "name": "Stage6_InputProofs",
+        "sent": 165776,
+        "recv": 165008,
+        "frames": 8,
+        "rounds": 4,
+        "ms": 546.406
+      },
+      {
+        "name": "Stage7_ZeroTest",
+        "sent": 1594008,
+        "recv": 1594008,
+        "frames": 36,
+        "rounds": 18,
+        "ms": 431.7
+      },
+      {
+        "name": "Stage8_ReturnDelivery",
+        "sent": 83308,
+        "recv": 8496,
+        "frames": 17,
+        "rounds": 14,
+        "ms": 46.45
+      },
+      {
+        "name": "Downstream_Threshold",
+        "sent": 22626,
+        "recv": 22626,
+        "frames": 372,
+        "rounds": 186,
+        "ms": 118.693
+      }
+    ]
+  },
+  "bob": {
+    "role": "B",
+    "mode": "full",
+    "schedule": "parallel",
+    "n": 65536,
+    "K": 1024,
+    "N": 66048,
+    "D": 229,
+    "overlap": 128,
+    "threads": 8,
+    "fault": "none",
+    "aborted": false,
+    "abort_msg": "",
+    "verified": true,
+    "peak_rss_mb": 2642.949,
+    "offline_ms": 137049.834,
+    "offline_sent_bytes": 1025933023,
+    "offline_recv_bytes": 2786572331,
+    "offline_rounds": 1554,
+    "online_ms": 1972.72,
+    "online_sent_bytes": 8665332,
+    "online_recv_bytes": 6202468,
+    "online_rounds": 40,
+    "online_breakdown_ms": {
+      "cuckoo": 0.0,
+      "lagrange": 508.97,
+      "bucket_poly": 18.055,
+      "eval_nd": 205.163,
+      "proof_eval": 121.645
+    },
+    "downstream": {
+      "kind": "threshold",
+      "ms": 118.526,
+      "bytes": 45252,
+      "rounds": 186,
+      "threshold_bit": 1,
+      "weighted_sum": 0
+    },
+    "stages": [
+      {
+        "name": "Stage1_Registration",
+        "sent": 10647587,
+        "recv": 10916480,
+        "frames": 62,
+        "rounds": 49,
+        "ms": 652.424
+      },
+      {
+        "name": "Stage2_WindowsRestrictions",
+        "sent": 15875695,
+        "recv": 18535686,
+        "frames": 92,
+        "rounds": 74,
+        "ms": 4004.137
+      },
+      {
+        "name": "Stage3_ProductsRouting",
+        "sent": 999409741,
+        "recv": 2757120165,
+        "frames": 7256,
+        "rounds": 1431,
+        "ms": 132393.274
+      },
+      {
+        "name": "Stage4_InputHash",
+        "sent": 1048676,
+        "recv": 1048676,
+        "frames": 6,
+        "rounds": 3,
+        "ms": 39.676
+      },
+      {
+        "name": "Stage5_RouteWitness",
+        "sent": 5849144,
+        "recv": 3310700,
+        "frames": 3,
+        "rounds": 1,
+        "ms": 1317.163
+      },
+      {
+        "name": "Stage6_InputProofs",
+        "sent": 165008,
+        "recv": 165776,
+        "frames": 8,
+        "rounds": 4,
+        "ms": 141.437
+      },
+      {
+        "name": "Stage7_ZeroTest",
+        "sent": 1594008,
+        "recv": 1594008,
+        "frames": 36,
+        "rounds": 18,
+        "ms": 426.353
+      },
+      {
+        "name": "Stage8_ReturnDelivery",
+        "sent": 8496,
+        "recv": 83308,
+        "frames": 17,
+        "rounds": 14,
+        "ms": 48.09
+      },
+      {
+        "name": "Downstream_Threshold",
+        "sent": 22626,
+        "recv": 22626,
+        "frames": 372,
+        "rounds": 186,
+        "ms": 118.526
+      }
+    ]
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "scope": "Conditional fixed layout, full mode. Includes generation framing only. No physical run.",
+  "shape": {
+    "n": 65536,
+    "N": 66048,
+    "D": 229,
+    "K": 1024,
+    "C": 234496,
+    "L": 15359488,
+    "odd": 115,
+    "expand": 57,
+    "single": 58,
+    "bits": 481886208,
+    "P": 585648,
+    "stages": 33,
+    "R": 67584
+  },
+  "v35": 254303278080,
+  "target": 4623300000,
+  "rows": [
+    {
+      "name": "batch2",
+      "dictionary": "a15b2ca763c53312c732dcce0f787e8995fb1f0f9f24c2a00574b79eb80e913f",
+      "frames": 77886,
+      "sides": {
+        "A": {
+          "n": 38212,
+          "body": 2099847454,
+          "old": 2342280,
+          "next": 458544,
+          "saved": 1883736,
+          "wire": 2100305998,
+          "stageBytes": 8330406608
+        },
+        "B": {
+          "n": 39674,
+          "body": 2538919954,
+          "old": 2419527,
+          "next": 476088,
+          "saved": 1943439,
+          "wire": 2539396042,
+          "stageBytes": 8056336272
+        }
+      },
+      "main": 1407110174,
+      "other": 519528002,
+      "adjust": 2651848592,
+      "conversion": 2915029168,
+      "online": 14866896,
+      "reserve": 65536,
+      "cold": 7508448368,
+      "calls": 60280576,
+      "setup": 276,
+      "portsPayload": 64,
+      "headers": 934632,
+      "old": 7573491091,
+      "saved": 3827175,
+      "framed": 7569663916,
+      "gap": 2885148368
+    },
+    {
+      "name": "batch1",
+      "dictionary": "fb9c730acbef0019a54105517b4e068578467cf3e647de3f27619fa79b2ac30f",
+      "frames": 77886,
+      "sides": {
+        "A": {
+          "n": 38212,
+          "body": 2098933102,
+          "old": 2342280,
+          "next": 458544,
+          "saved": 1883736,
+          "wire": 2099391646,
+          "stageBytes": 8330406608
+        },
+        "B": {
+          "n": 39674,
+          "body": 1956534674,
+          "old": 2419527,
+          "next": 476088,
+          "saved": 1943439,
+          "wire": 1957010762,
+          "stageBytes": 8056336272
+        }
+      },
+      "main": 1407110174,
+      "other": 517826882,
+      "adjust": 2070250080,
+      "conversion": 2915029168,
+      "online": 14866896,
+      "reserve": 65536,
+      "cold": 6925148736,
+      "calls": 60280576,
+      "setup": 276,
+      "portsPayload": 64,
+      "headers": 934632,
+      "old": 6990191459,
+      "saved": 3827175,
+      "framed": 6986364284,
+      "gap": 2301848736
+    }
+  ],
+  "unknown": [
+    "actual joint security, extra checks, malicious base OT and designated scalars",
+    "transport authentication, deployment setup, full conversion framing and online excess",
+    "native library price, primary runtime and peak memory",
+    "authenticated public schedule agreement and end-to-end refinement"
+  ]
+}

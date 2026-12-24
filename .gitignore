@@ -1,0 +1,17 @@
+# Build outputs & caches
+impl/build/
+impl/baselines/
+*.o
+*.a
+*.so
+*.out
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+
+# Lean build artifacts
+lean/.lake/
+*.olean
+*.ilean
+*.trace

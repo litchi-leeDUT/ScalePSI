@@ -1,0 +1,111 @@
+[
+{
+  "fault": "reg_audit",
+  "alice_aborted": true,
+  "alice_msg": "TCP recv failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Stage 1 base audit failed (syndrome mismatch)",
+  "alice_last_stage": "Stage1_Registration",
+  "bob_last_stage": "Stage1_Registration",
+  "bytes_before_abort": 131916,
+  "output_released": false
+},
+{
+  "fault": "window_fold",
+  "alice_aborted": true,
+  "alice_msg": "TCP recv failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Field block 64-row byte fold verification failed",
+  "alice_last_stage": "Stage2_WindowsRestrictions",
+  "bob_last_stage": "Stage2_WindowsRestrictions",
+  "bytes_before_abort": 717895,
+  "output_released": false
+},
+{
+  "fault": "window_trial",
+  "alice_aborted": true,
+  "alice_msg": "TCP recv failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Field block sacrificial trial digest mismatch (V)",
+  "alice_last_stage": "Stage2_WindowsRestrictions",
+  "bob_last_stage": "Stage2_WindowsRestrictions",
+  "bytes_before_abort": 717995,
+  "output_released": false
+},
+{
+  "fault": "restriction",
+  "alice_aborted": true,
+  "alice_msg": "TCP recv failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Stage 2 restriction verification failed",
+  "alice_last_stage": "Stage2_WindowsRestrictions",
+  "bob_last_stage": "Stage2_WindowsRestrictions",
+  "bytes_before_abort": 1038957,
+  "output_released": false
+},
+{
+  "fault": "main_left_seal",
+  "alice_aborted": true,
+  "alice_msg": "TCP send failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Main table leftSeal opening mismatch at bucket 0",
+  "alice_last_stage": "Stage3_ProductsRouting",
+  "bob_last_stage": "Stage3_ProductsRouting",
+  "bytes_before_abort": 21454129,
+  "output_released": false
+},
+{
+  "fault": "alice_proof",
+  "alice_aborted": true,
+  "alice_msg": "TCP recv failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Alice.response verification failed",
+  "alice_last_stage": "Stage7_ZeroTest",
+  "bob_last_stage": "Stage6_InputProofs",
+  "bytes_before_abort": 58860313,
+  "output_released": false
+},
+{
+  "fault": "bob_proof",
+  "alice_aborted": true,
+  "alice_msg": "Bob.response verification failed",
+  "bob_aborted": true,
+  "bob_msg": "TCP recv failed (peer aborted)",
+  "alice_last_stage": "Stage6_InputProofs",
+  "bob_last_stage": "Stage7_ZeroTest",
+  "bytes_before_abort": 58843405,
+  "output_released": false
+},
+{
+  "fault": "zerotest_mac",
+  "alice_aborted": true,
+  "alice_msg": "MAC check failed on bit opening (slot 83872)",
+  "bob_aborted": true,
+  "bob_msg": "MAC check failed on bit opening (slot 83872)",
+  "alice_last_stage": "Stage7_ZeroTest",
+  "bob_last_stage": "Stage7_ZeroTest",
+  "bytes_before_abort": 58894365,
+  "output_released": false
+},
+{
+  "fault": "return_proof",
+  "alice_aborted": true,
+  "alice_msg": "TCP recv failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Return.response verification failed",
+  "alice_last_stage": "Stage8_ReturnDelivery",
+  "bob_last_stage": "Stage8_ReturnDelivery",
+  "bytes_before_abort": 58897537,
+  "output_released": false
+},
+{
+  "fault": "refresh_open",
+  "alice_aborted": true,
+  "alice_msg": "TCP recv failed (peer aborted)",
+  "bob_aborted": true,
+  "bob_msg": "Refresh opening verification failed (Alice)",
+  "alice_last_stage": "Stage8_ReturnDelivery",
+  "bob_last_stage": "Stage8_ReturnDelivery",
+  "bytes_before_abort": 58897985,
+  "output_released": false
+}]

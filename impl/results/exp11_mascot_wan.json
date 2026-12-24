@@ -1,0 +1,56 @@
+{
+  "protocol": "MP-SPDZ MASCOT (2PC Malicious, 128-bit field, 32-bit keys, Oblivious Radix Sort, n=128, -F isolated online)",
+  "n": 128,
+  "networks": {
+    "LAN": {
+      "n_trials": 5,
+      "values": [
+        0.6226,
+        0.6529,
+        0.6135,
+        0.6365,
+        0.6259
+      ],
+      "median": 0.6259,
+      "iqr": 0.0139,
+      "q25": 0.6226,
+      "q75": 0.6365,
+      "min": 0.6135,
+      "max": 0.6529,
+      "online_mb_total": 21.4701,
+      "online_rounds": 3143
+    },
+    "WAN_100M": {
+      "n_trials": 3,
+      "values": [
+        69.711,
+        69.5236,
+        69.6935
+      ],
+      "median": 69.6935,
+      "iqr": 0.0937,
+      "q25": 69.6086,
+      "q75": 69.7022,
+      "min": 69.5236,
+      "max": 69.711,
+      "online_mb_total": 21.4701,
+      "online_rounds": 3143
+    },
+    "WAN_50M": {
+      "n_trials": 3,
+      "values": [
+        134.655,
+        134.487,
+        134.531
+      ],
+      "median": 134.531,
+      "iqr": 0.084,
+      "q25": 134.509,
+      "q75": 134.593,
+      "min": 134.487,
+      "max": 134.655,
+      "online_mb_total": 21.4701,
+      "online_rounds": 3143
+    }
+  }
+}

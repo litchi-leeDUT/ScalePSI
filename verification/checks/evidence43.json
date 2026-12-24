@@ -1,0 +1,131 @@
+{
+  "recheck42.py": [
+    "PASS A input image 1 kernel 127 tail 128",
+    "PASS A upper image 18 kernel 110 tail 128",
+    "PASS A kernel image 32 kernel 96 tail 128",
+    "PASS B input image 1 kernel 127 tail 128",
+    "PASS B upper image 18 kernel 110 tail 128",
+    "PASS B kernel image 32 kernel 96 tail 128",
+    "PASS old 510 126480 1020",
+    "PASS new 30 7440 60",
+    "{'atoms': 266496, 'denominator': 16777216, 'factorEquality': True, 'smoothingTV': '1215/65536', 'firstZeroPosterior': ['1/2', '1/2', '0', '0'], 'protectedBodyUniform': True, 'smoothedOutputUniform': True}",
+    "A {'1field': 159, '1bit': 68, '2field': 8, '2bit': 1} 24431606572366292879263411e-44 27142112003580053964282043e-44",
+    "B {'1field': 84, '1bit': 1646, '2field': 4, '2bit': 1} 13589584847511248980971295e-44 16300090278725010065989927e-44",
+    "PASS traversal, bounds and joint mass"
+  ],
+  "registration43.py": {
+    "rows": {
+      "A": 379184,
+      "B": 361712
+    },
+    "batches": [
+      [
+        "B",
+        131072
+      ],
+      [
+        "B",
+        131072
+      ],
+      [
+        "B",
+        117040
+      ],
+      [
+        "A",
+        131072
+      ],
+      [
+        "A",
+        131072
+      ],
+      [
+        "A",
+        99568
+      ]
+    ],
+    "split": [
+      [
+        1177,
+        "A",
+        32,
+        176
+      ],
+      [
+        1344,
+        "B",
+        32,
+        176
+      ],
+      [
+        2437,
+        "A",
+        64,
+        144
+      ],
+      [
+        2604,
+        "B",
+        64,
+        144
+      ]
+    ],
+    "identities": 3562,
+    "correlations": 68916224,
+    "replay": "8ab8cbe62a1c433b03e48f80df22993388631489bec0d9c8211e8be347f2b7bd"
+  },
+  "runwire43.cjs": {
+    "bodyBytes": 4583076608,
+    "total": 4584085628,
+    "counts": {
+      "plan": 2,
+      "read": 52097,
+      "audit": 3568,
+      "freeze": 3562,
+      "open": 7211,
+      "agreement": 8,
+      "syndrome": 255,
+      "fold": 1971,
+      "trial": 1971,
+      "trial answer": 1971,
+      "restriction": 6,
+      "residue": 6848,
+      "proof": 3415,
+      "left": 1024
+    },
+    "frame": 84085,
+    "records": 83909,
+    "digest": "0ed45ffc3e5cca40b9ad90104ac8e5d61c9de5102b8130980435debb69e6cc76"
+  },
+  "delivery43.cjs": [
+    "PASS both roles; 14 prefix lengths, 24 altered fields, 2 old-page and 2 late cases, both 65536-pair complements"
+  ],
+  "bound43.py": {
+    "A": {
+      "registration": "118055249335310787611e-40",
+      "load": "3201000000000000000000000001e-40",
+      "windows": "2443160657236629287927e-40",
+      "ordinary": "677626357803440271255e-40",
+      "hash": "1e-40",
+      "auxiliary": "542101086242752217004e-40",
+      "main": "271050543121376108502e-40",
+      "one_cut": "3201003933938644404197884687e-40",
+      "final_refresh": "1e-40",
+      "total_excluding_DDH": "6402007985932538143706556984e-40",
+      "excluding_DDH_and_load": "7985932538143706556984e-40"
+    },
+    "B": {
+      "registration": "118055249335310787611e-40",
+      "load": "3201000000000000000000000001e-40",
+      "windows": "1358958484751124898098e-40",
+      "ordinary": "677626357803440271255e-40",
+      "hash": "1e-40",
+      "auxiliary": "542101086242752217004e-40",
+      "main": "15e-40",
+      "one_cut": "3201002578685928797317386371e-40",
+      "final_refresh": "1e-40",
+      "total_excluding_DDH": "6402005275427106929945560351e-40",
+      "excluding_DDH_and_load": "5275427106929945560351e-40"
+    }
+  }
+}

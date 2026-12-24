@@ -1,0 +1,135 @@
+{
+  "version": "ScalePSI38.full.13.s80",
+  "logical": 83909,
+  "frames": 84085,
+  "blocks": 1971,
+  "windows": 1048,
+  "groups": 3562,
+  "phases": [
+    {
+      "phase": 0,
+      "records": 14285,
+      "frames": 14285,
+      "body": 48609689,
+      "wire": 48781109
+    },
+    {
+      "phase": 1,
+      "records": 17216,
+      "frames": 17216,
+      "body": 1604570727,
+      "wire": 1604777319
+    },
+    {
+      "phase": 2,
+      "records": 52323,
+      "frames": 52499,
+      "body": 2915029232,
+      "wire": 2915659220
+    },
+    {
+      "phase": 3,
+      "records": 85,
+      "frames": 85,
+      "body": 14866960,
+      "wire": 14867980
+    }
+  ],
+  "wire": 4584085628,
+  "cutTable": {
+    "keyShare": [
+      1,
+      53104,
+      53104
+    ],
+    "b": [
+      1024,
+      53103,
+      56173
+    ],
+    "left.commit": [
+      2048,
+      56174,
+      61290
+    ],
+    "leftSeal": [
+      1024,
+      56178,
+      61293
+    ],
+    "right.commit": [
+      2048,
+      61294,
+      66410
+    ],
+    "t0": [
+      1024,
+      61298,
+      66413
+    ],
+    "leftSalt": [
+      1024,
+      66414,
+      83805
+    ],
+    "correction": [
+      4592,
+      3,
+      83808
+    ],
+    "input": [
+      2,
+      83824,
+      83825
+    ],
+    "commit": [
+      2,
+      83826,
+      83827
+    ],
+    "Alice.fold": [
+      1,
+      83851,
+      83851
+    ],
+    "Bob.response": [
+      1,
+      83854,
+      83854
+    ],
+    "flag": [
+      1,
+      83891,
+      83891
+    ],
+    "returnPoint": [
+      1,
+      83892,
+      83892
+    ],
+    "Return.response": [
+      1,
+      83896,
+      83896
+    ],
+    "last": [
+      2,
+      83897,
+      83898
+    ],
+    "refresh.commit": [
+      2,
+      83903,
+      83904
+    ],
+    "refresh.open": [
+      2,
+      83905,
+      83906
+    ]
+  },
+  "pivot": 83903,
+  "descriptorHash": "23cc55c65fb3beabea78f9e81f0aa0e37e32291fbbb804336faa497d355cbb04",
+  "headersHash": "a073b6f3c2cec5a3b064513116ae56854eadb2288b3894fb6fc4840456ce9820",
+  "v36Projection": 4587425162
+}

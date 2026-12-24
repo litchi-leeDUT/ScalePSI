@@ -1,0 +1,2288 @@
+{
+  "mcpsi_full_lan": [
+    {
+      "n": 1024,
+      "network": "LAN",
+      "setup_ms": 16586.0,
+      "setup_bytes": 1343273880,
+      "offline_ms": 2432.0,
+      "offline_bytes": 64792044,
+      "online_ms": 76.0,
+      "online_bytes": 558560,
+      "leaked_cardinality": 128,
+      "raw": {
+        "failed": false,
+        "p0": {
+          "setup": {
+            "ms": 16586.0,
+            "sent_bytes": 671636940,
+            "send_actions": 5783,
+            "recv_bytes": 671636940,
+            "recv_actions": 5783
+          },
+          "offline": {
+            "ms": 2432.0,
+            "sent_bytes": 32396022,
+            "send_actions": 2197,
+            "recv_bytes": 32396022,
+            "recv_actions": 2197
+          },
+          "DyExp": {
+            "ms": 14.0,
+            "sent_bytes": 98592,
+            "send_actions": 11,
+            "recv_bytes": 98592,
+            "recv_actions": 11
+          },
+          "shuffle": {
+            "ms": 1.0,
+            "sent_bytes": 131072,
+            "send_actions": 4,
+            "recv_bytes": 65536,
+            "recv_actions": 2
+          },
+          "a2g": {
+            "ms": 52.0,
+            "sent_bytes": 65824,
+            "send_actions": 10,
+            "recv_bytes": 65824,
+            "recv_actions": 10
+          },
+          "result_sum": {
+            "ms": 3.0,
+            "sent_bytes": 176,
+            "send_actions": 5,
+            "recv_bytes": 176,
+            "recv_actions": 5
+          },
+          "online": {
+            "ms": 76.0,
+            "sent_bytes": 295664,
+            "send_actions": 30,
+            "recv_bytes": 262896,
+            "recv_actions": 29
+          },
+          "leaked_interset_size": 128
+        },
+        "p1": {
+          "setup": {
+            "ms": 16426.0,
+            "sent_bytes": 671636940,
+            "send_actions": 5783,
+            "recv_bytes": 671636940,
+            "recv_actions": 5783
+          },
+          "offline": {
+            "ms": 2432.0,
+            "sent_bytes": 32396022,
+            "send_actions": 2197,
+            "recv_bytes": 32396022,
+            "recv_actions": 2197
+          },
+          "DyExp": {
+            "ms": 14.0,
+            "sent_bytes": 98592,
+            "send_actions": 11,
+            "recv_bytes": 98592,
+            "recv_actions": 11
+          },
+          "shuffle": {
+            "ms": 3.0,
+            "sent_bytes": 65536,
+            "send_actions": 2,
+            "recv_bytes": 131072,
+            "recv_actions": 4
+          },
+          "a2g": {
+            "ms": 49.0,
+            "sent_bytes": 65824,
+            "send_actions": 10,
+            "recv_bytes": 65824,
+            "recv_actions": 10
+          },
+          "result_sum": {
+            "ms": 3.0,
+            "sent_bytes": 176,
+            "send_actions": 5,
+            "recv_bytes": 176,
+            "recv_actions": 5
+          },
+          "online": {
+            "ms": 75.0,
+            "sent_bytes": 262896,
+            "send_actions": 29,
+            "recv_bytes": 295664,
+            "recv_actions": 30
+          },
+          "leaked_interset_size": 128
+        }
+      }
+    },
+    {
+      "n": 4096,
+      "network": "LAN",
+      "setup_ms": 15567.0,
+      "setup_bytes": 1343273880,
+      "offline_ms": 54395.0,
+      "offline_bytes": 260458658,
+      "online_ms": 216.0,
+      "online_bytes": 2229728,
+      "leaked_cardinality": 128,
+      "raw": {
+        "failed": false,
+        "p0": {
+          "setup": {
+            "ms": 15567.0,
+            "sent_bytes": 671636940,
+            "send_actions": 5783,
+            "recv_bytes": 671636940,
+            "recv_actions": 5783
+          },
+          "offline": {
+            "ms": 54395.0,
+            "sent_bytes": 130229329,
+            "send_actions": 11196,
+            "recv_bytes": 130229329,
+            "recv_actions": 11196
+          },
+          "DyExp": {
+            "ms": 26.0,
+            "sent_bytes": 393504,
+            "send_actions": 11,
+            "recv_bytes": 393504,
+            "recv_actions": 11
+          },
+          "shuffle": {
+            "ms": 2.0,
+            "sent_bytes": 524288,
+            "send_actions": 4,
+            "recv_bytes": 262144,
+            "recv_actions": 2
+          },
+          "a2g": {
+            "ms": 171.0,
+            "sent_bytes": 262432,
+            "send_actions": 10,
+            "recv_bytes": 262432,
+            "recv_actions": 10
+          },
+          "result_sum": {
+            "ms": 3.0,
+            "sent_bytes": 176,
+            "send_actions": 5,
+            "recv_bytes": 176,
+            "recv_actions": 5
+          },
+          "online": {
+            "ms": 216.0,
+            "sent_bytes": 1180400,
+            "send_actions": 30,
+            "recv_bytes": 1049328,
+            "recv_actions": 29
+          },
+          "leaked_interset_size": 128
+        },
+        "p1": {
+          "setup": {
+            "ms": 15391.0,
+            "sent_bytes": 671636940,
+            "send_actions": 5783,
+            "recv_bytes": 671636940,
+            "recv_actions": 5783
+          },
+          "offline": {
+            "ms": 54395.0,
+            "sent_bytes": 130229329,
+            "send_actions": 11196,
+            "recv_bytes": 130229329,
+            "recv_actions": 11196
+          },
+          "DyExp": {
+            "ms": 26.0,
+            "sent_bytes": 393504,
+            "send_actions": 11,
+            "recv_bytes": 393504,
+            "recv_actions": 11
+          },
+          "shuffle": {
+            "ms": 6.0,
+            "sent_bytes": 262144,
+            "send_actions": 2,
+            "recv_bytes": 524288,
+            "recv_actions": 4
+          },
+          "a2g": {
+            "ms": 167.0,
+            "sent_bytes": 262432,
+            "send_actions": 10,
+            "recv_bytes": 262432,
+            "recv_actions": 10
+          },
+          "result_sum": {
+            "ms": 3.0,
+            "sent_bytes": 176,
+            "send_actions": 5,
+            "recv_bytes": 176,
+            "recv_actions": 5
+          },
+          "online": {
+            "ms": 216.0,
+            "sent_bytes": 1049328,
+            "send_actions": 29,
+            "recv_bytes": 1180400,
+            "recv_actions": 30
+          },
+          "leaked_interset_size": 128
+        }
+      }
+    },
+    {
+      "n": 16384,
+      "network": "LAN",
+      "setup_ms": 14134.0,
+      "setup_bytes": 1343273880,
+      "offline_ms": 208430.0,
+      "offline_bytes": 1041525592,
+      "online_ms": 838.0,
+      "online_bytes": 8914400,
+      "leaked_cardinality": 128,
+      "raw": {
+        "failed": false,
+        "p0": {
+          "setup": {
+            "ms": 14134.0,
+            "sent_bytes": 671636940,
+            "send_actions": 5783,
+            "recv_bytes": 671636940,
+            "recv_actions": 5783
+          },
+          "offline": {
+            "ms": 208430.0,
+            "sent_bytes": 520762796,
+            "send_actions": 39524,
+            "recv_bytes": 520762796,
+            "recv_actions": 39524
+          },
+          "DyExp": {
+            "ms": 81.0,
+            "sent_bytes": 1573152,
+            "send_actions": 11,
+            "recv_bytes": 1573152,
+            "recv_actions": 11
+          },
+          "shuffle": {
+            "ms": 9.0,
+            "sent_bytes": 2097152,
+            "send_actions": 4,
+            "recv_bytes": 1048576,
+            "recv_actions": 2
+          },
+          "a2g": {
+            "ms": 685.0,
+            "sent_bytes": 1048864,
+            "send_actions": 10,
+            "recv_bytes": 1048864,
+            "recv_actions": 10
+          },
+          "result_sum": {
+            "ms": 4.0,
+            "sent_bytes": 176,
+            "send_actions": 5,
+            "recv_bytes": 176,
+            "recv_actions": 5
+          },
+          "online": {
+            "ms": 838.0,
+            "sent_bytes": 4719344,
+            "send_actions": 30,
+            "recv_bytes": 4195056,
+            "recv_actions": 29
+          },
+          "leaked_interset_size": 128
+        },
+        "p1": {
+          "setup": {
+            "ms": 13989.0,
+            "sent_bytes": 671636940,
+            "send_actions": 5783,
+            "recv_bytes": 671636940,
+            "recv_actions": 5783
+          },
+          "offline": {
+            "ms": 208430.0,
+            "sent_bytes": 520762796,
+            "send_actions": 39524,
+            "recv_bytes": 520762796,
+            "recv_actions": 39524
+          },
+          "DyExp": {
+            "ms": 84.0,
+            "sent_bytes": 1573152,
+            "send_actions": 11,
+            "recv_bytes": 1573152,
+            "recv_actions": 11
+          },
+          "shuffle": {
+            "ms": 19.0,
+            "sent_bytes": 1048576,
+            "send_actions": 2,
+            "recv_bytes": 2097152,
+            "recv_actions": 4
+          },
+          "a2g": {
+            "ms": 673.0,
+            "sent_bytes": 1048864,
+            "send_actions": 10,
+            "recv_bytes": 1048864,
+            "recv_actions": 10
+          },
+          "result_sum": {
+            "ms": 5.0,
+            "sent_bytes": 176,
+            "send_actions": 5,
+            "recv_bytes": 176,
+            "recv_actions": 5
+          },
+          "online": {
+            "ms": 838.0,
+            "sent_bytes": 4195056,
+            "send_actions": 29,
+            "recv_bytes": 4719344,
+            "recv_actions": 30
+          },
+          "leaked_interset_size": 128
+        }
+      }
+    },
+    {
+      "n": 65536,
+      "network": "LAN",
+      "oom_killed_at_9_7GiB": true,
+      "note": "McPSI CR=1 cache=1 exited with SIGKILL (rc=137, OOM) during correlation caching in 9.7 GiB Docker; ScalePSI completed full zero-dealer n=65536 in the same 9.7 GiB environment with 2.88/2.64 GB Peak RSS."
+    }
+  ],
+  "mcpsi_online_net": [
+    {
+      "network": "LAN",
+      "network_desc": "10 Gbps, 0.2 ms RTT",
+      "n": 1024,
+      "median_online_ms": 98.0,
+      "online_bytes": 558560,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 98.0,
+          "online_bytes": 558560,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 4.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 6.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 18.0,
+                "sent_bytes": 98592,
+                "send_actions": 11,
+                "recv_bytes": 98592,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 2.0,
+                "sent_bytes": 131072,
+                "send_actions": 4,
+                "recv_bytes": 65536,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 68.0,
+                "sent_bytes": 65824,
+                "send_actions": 10,
+                "recv_bytes": 65824,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 4.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 98.0,
+                "sent_bytes": 295664,
+                "send_actions": 30,
+                "recv_bytes": 262896,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 3.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 6.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 18.0,
+                "sent_bytes": 98592,
+                "send_actions": 11,
+                "recv_bytes": 98592,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 5.0,
+                "sent_bytes": 65536,
+                "send_actions": 2,
+                "recv_bytes": 131072,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 65.0,
+                "sent_bytes": 65824,
+                "send_actions": 10,
+                "recv_bytes": 65824,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 4.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 98.0,
+                "sent_bytes": 262896,
+                "send_actions": 29,
+                "recv_bytes": 295664,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "LAN",
+      "network_desc": "10 Gbps, 0.2 ms RTT",
+      "n": 4096,
+      "median_online_ms": 248.0,
+      "online_bytes": 2229728,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 248.0,
+          "online_bytes": 2229728,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 4.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 18.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 33.0,
+                "sent_bytes": 393504,
+                "send_actions": 11,
+                "recv_bytes": 393504,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 2.0,
+                "sent_bytes": 524288,
+                "send_actions": 4,
+                "recv_bytes": 262144,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 193.0,
+                "sent_bytes": 262432,
+                "send_actions": 10,
+                "recv_bytes": 262432,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 3.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 248.0,
+                "sent_bytes": 1180400,
+                "send_actions": 30,
+                "recv_bytes": 1049328,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 3.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 19.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 33.0,
+                "sent_bytes": 393504,
+                "send_actions": 11,
+                "recv_bytes": 393504,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 7.0,
+                "sent_bytes": 262144,
+                "send_actions": 2,
+                "recv_bytes": 524288,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 189.0,
+                "sent_bytes": 262432,
+                "send_actions": 10,
+                "recv_bytes": 262432,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 3.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 246.0,
+                "sent_bytes": 1049328,
+                "send_actions": 29,
+                "recv_bytes": 1180400,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "LAN",
+      "network_desc": "10 Gbps, 0.2 ms RTT",
+      "n": 16384,
+      "median_online_ms": 1119.0,
+      "online_bytes": 8914400,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 1119.0,
+          "online_bytes": 8914400,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 4.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 49.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 87.0,
+                "sent_bytes": 1573152,
+                "send_actions": 11,
+                "recv_bytes": 1573152,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 9.0,
+                "sent_bytes": 2097152,
+                "send_actions": 4,
+                "recv_bytes": 1048576,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 959.0,
+                "sent_bytes": 1048864,
+                "send_actions": 10,
+                "recv_bytes": 1048864,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 4.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 1118.0,
+                "sent_bytes": 4719344,
+                "send_actions": 30,
+                "recv_bytes": 4195056,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 3.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 48.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 89.0,
+                "sent_bytes": 1573152,
+                "send_actions": 11,
+                "recv_bytes": 1573152,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 19.0,
+                "sent_bytes": 1048576,
+                "send_actions": 2,
+                "recv_bytes": 2097152,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 948.0,
+                "sent_bytes": 1048864,
+                "send_actions": 10,
+                "recv_bytes": 1048864,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 4.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 1119.0,
+                "sent_bytes": 4195056,
+                "send_actions": 29,
+                "recv_bytes": 4719344,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "LAN",
+      "network_desc": "10 Gbps, 0.2 ms RTT",
+      "n": 65536,
+      "median_online_ms": 3660.0,
+      "online_bytes": 35653088,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 4162.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 5.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 268.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 389.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 42.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 3482.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 4.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 4160.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 4.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 266.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 393.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 105.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 3427.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 6.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 4162.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        },
+        {
+          "online_ms": 3660.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 2.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 172.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 258.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 32.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 3159.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 4.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 3660.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 2.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 173.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 265.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 74.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 3117.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 2.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 3659.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        },
+        {
+          "online_ms": 3578.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 2.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 193.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 277.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 35.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 3052.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 3.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 3572.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 2.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 187.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 285.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 82.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 3004.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 5.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 3578.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "WAN_100M",
+      "network_desc": "100 Mbps, 40 ms RTT",
+      "n": 1024,
+      "median_online_ms": 1172.0,
+      "online_bytes": 558560,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 1172.0,
+          "online_bytes": 558560,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 82.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 6.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 465.0,
+                "sent_bytes": 98592,
+                "send_actions": 11,
+                "recv_bytes": 98592,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 6.0,
+                "sent_bytes": 131072,
+                "send_actions": 4,
+                "recv_bytes": 65536,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 490.0,
+                "sent_bytes": 65824,
+                "send_actions": 10,
+                "recv_bytes": 65824,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 203.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 1172.0,
+                "sent_bytes": 295664,
+                "send_actions": 30,
+                "recv_bytes": 262896,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 42.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 6.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 468.0,
+                "sent_bytes": 98592,
+                "send_actions": 11,
+                "recv_bytes": 98592,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 89.0,
+                "sent_bytes": 65536,
+                "send_actions": 2,
+                "recv_bytes": 131072,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 407.0,
+                "sent_bytes": 65824,
+                "send_actions": 10,
+                "recv_bytes": 65824,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 203.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 1172.0,
+                "sent_bytes": 262896,
+                "send_actions": 29,
+                "recv_bytes": 295664,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "WAN_100M",
+      "network_desc": "100 Mbps, 40 ms RTT",
+      "n": 4096,
+      "median_online_ms": 1421.0,
+      "online_bytes": 2229728,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 1421.0,
+          "online_bytes": 2229728,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 82.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 17.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 525.0,
+                "sent_bytes": 393504,
+                "send_actions": 11,
+                "recv_bytes": 393504,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 24.0,
+                "sent_bytes": 524288,
+                "send_actions": 4,
+                "recv_bytes": 262144,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 643.0,
+                "sent_bytes": 262432,
+                "send_actions": 10,
+                "recv_bytes": 262432,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 205.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 1421.0,
+                "sent_bytes": 1180400,
+                "send_actions": 30,
+                "recv_bytes": 1049328,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 42.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 16.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 535.0,
+                "sent_bytes": 393504,
+                "send_actions": 11,
+                "recv_bytes": 393504,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 119.0,
+                "sent_bytes": 262144,
+                "send_actions": 2,
+                "recv_bytes": 524288,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 548.0,
+                "sent_bytes": 262432,
+                "send_actions": 10,
+                "recv_bytes": 262432,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 204.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 1421.0,
+                "sent_bytes": 1049328,
+                "send_actions": 29,
+                "recv_bytes": 1180400,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "WAN_100M",
+      "network_desc": "100 Mbps, 40 ms RTT",
+      "n": 16384,
+      "median_online_ms": 2537.0,
+      "online_bytes": 8914400,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 2537.0,
+          "online_bytes": 8914400,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 85.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 73.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 763.0,
+                "sent_bytes": 1573152,
+                "send_actions": 11,
+                "recv_bytes": 1573152,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 95.0,
+                "sent_bytes": 2097152,
+                "send_actions": 4,
+                "recv_bytes": 1048576,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 1377.0,
+                "sent_bytes": 1048864,
+                "send_actions": 10,
+                "recv_bytes": 1048864,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 203.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 2537.0,
+                "sent_bytes": 4719344,
+                "send_actions": 30,
+                "recv_bytes": 4195056,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 43.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 78.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 810.0,
+                "sent_bytes": 1573152,
+                "send_actions": 11,
+                "recv_bytes": 1573152,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 318.0,
+                "sent_bytes": 1048576,
+                "send_actions": 2,
+                "recv_bytes": 2097152,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 1154.0,
+                "sent_bytes": 1048864,
+                "send_actions": 10,
+                "recv_bytes": 1048864,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 204.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 2533.0,
+                "sent_bytes": 4195056,
+                "send_actions": 29,
+                "recv_bytes": 4719344,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "WAN_100M",
+      "network_desc": "100 Mbps, 40 ms RTT",
+      "n": 65536,
+      "median_online_ms": 7122.0,
+      "online_bytes": 35653088,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 7082.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 81.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 177.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 1707.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 380.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 4431.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 203.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 7079.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 47.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 174.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 1888.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 1144.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 3663.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 203.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 7082.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        },
+        {
+          "online_ms": 7258.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 81.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 181.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 1700.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 375.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 4617.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 204.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 7252.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 42.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 176.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 1879.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 1135.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 3855.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 199.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 7258.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        },
+        {
+          "online_ms": 7122.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 82.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 187.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 1695.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 374.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 4482.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 203.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 7112.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 41.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 177.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 1872.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 1137.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 3722.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 196.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 7122.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    },
+    {
+      "network": "WAN_50M",
+      "network_desc": "50 Mbps, 80 ms RTT",
+      "n": 65536,
+      "median_online_ms": 11844.0,
+      "online_bytes": 35653088,
+      "send_actions": 30,
+      "leaked_cardinality": 128,
+      "trials": [
+        {
+          "online_ms": 11853.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 162.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 177.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 3459.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 723.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 6727.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 403.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 11853.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 81.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 178.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 3808.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 2390.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 5063.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 397.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 11852.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        },
+        {
+          "online_ms": 11284.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 161.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 171.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 3291.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 732.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 6323.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 404.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 11284.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 84.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 173.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 3646.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 2340.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 4714.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 405.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 11282.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        },
+        {
+          "online_ms": 11844.0,
+          "online_bytes": 35653088,
+          "raw": {
+            "failed": false,
+            "p0": {
+              "setup": {
+                "ms": 162.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 177.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 3288.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 724.0,
+                "sent_bytes": 8388608,
+                "send_actions": 4,
+                "recv_bytes": 4194304,
+                "recv_actions": 2
+              },
+              "a2g": {
+                "ms": 6875.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 404.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 11843.0,
+                "sent_bytes": 18875120,
+                "send_actions": 30,
+                "recv_bytes": 16777968,
+                "recv_actions": 29
+              },
+              "leaked_interset_size": 128
+            },
+            "p1": {
+              "setup": {
+                "ms": 82.0,
+                "sent_bytes": 64,
+                "send_actions": 2,
+                "recv_bytes": 64,
+                "recv_actions": 2
+              },
+              "offline": {
+                "ms": 176.0,
+                "sent_bytes": 0,
+                "send_actions": 0,
+                "recv_bytes": 0,
+                "recv_actions": 0
+              },
+              "DyExp": {
+                "ms": 3641.0,
+                "sent_bytes": 6291744,
+                "send_actions": 11,
+                "recv_bytes": 6291744,
+                "recv_actions": 11
+              },
+              "shuffle": {
+                "ms": 2322.0,
+                "sent_bytes": 4194304,
+                "send_actions": 2,
+                "recv_bytes": 8388608,
+                "recv_actions": 4
+              },
+              "a2g": {
+                "ms": 5276.0,
+                "sent_bytes": 4194592,
+                "send_actions": 10,
+                "recv_bytes": 4194592,
+                "recv_actions": 10
+              },
+              "result_sum": {
+                "ms": 401.0,
+                "sent_bytes": 176,
+                "send_actions": 5,
+                "recv_bytes": 176,
+                "recv_actions": 5
+              },
+              "online": {
+                "ms": 11844.0,
+                "sent_bytes": 16777968,
+                "send_actions": 29,
+                "recv_bytes": 18875120,
+                "recv_actions": 30
+              },
+              "leaked_interset_size": 128
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "volepsi_cpsi": [
+    {
+      "n": 1024,
+      "nn": 10,
+      "threads": 8,
+      "total_ms": 181.8,
+      "sender_bytes": 153546,
+      "receiver_bytes": 680509,
+      "total_bytes": 834055,
+      "median_total_ms": 126.9,
+      "trials": [
+        {
+          "n": 1024,
+          "nn": 10,
+          "threads": 8,
+          "total_ms": 181.8,
+          "sender_bytes": 153546,
+          "receiver_bytes": 680509,
+          "total_bytes": 834055
+        },
+        {
+          "n": 1024,
+          "nn": 10,
+          "threads": 8,
+          "total_ms": 126.9,
+          "sender_bytes": 153546,
+          "receiver_bytes": 680509,
+          "total_bytes": 834055
+        },
+        {
+          "n": 1024,
+          "nn": 10,
+          "threads": 8,
+          "total_ms": 122.7,
+          "sender_bytes": 153546,
+          "receiver_bytes": 680509,
+          "total_bytes": 834055
+        }
+      ]
+    },
+    {
+      "n": 4096,
+      "nn": 12,
+      "threads": 8,
+      "total_ms": 223.5,
+      "sender_bytes": 310892,
+      "receiver_bytes": 833373,
+      "total_bytes": 1144265,
+      "median_total_ms": 208.0,
+      "trials": [
+        {
+          "n": 4096,
+          "nn": 12,
+          "threads": 8,
+          "total_ms": 223.5,
+          "sender_bytes": 310892,
+          "receiver_bytes": 833373,
+          "total_bytes": 1144265
+        },
+        {
+          "n": 4096,
+          "nn": 12,
+          "threads": 8,
+          "total_ms": 208.0,
+          "sender_bytes": 310892,
+          "receiver_bytes": 833373,
+          "total_bytes": 1144265
+        },
+        {
+          "n": 4096,
+          "nn": 12,
+          "threads": 8,
+          "total_ms": 199.9,
+          "sender_bytes": 310892,
+          "receiver_bytes": 833373,
+          "total_bytes": 1144265
+        }
+      ]
+    },
+    {
+      "n": 16384,
+      "nn": 14,
+      "threads": 8,
+      "total_ms": 447.6,
+      "sender_bytes": 1005240,
+      "receiver_bytes": 1864749,
+      "total_bytes": 2869989,
+      "median_total_ms": 447.6,
+      "trials": [
+        {
+          "n": 16384,
+          "nn": 14,
+          "threads": 8,
+          "total_ms": 447.6,
+          "sender_bytes": 1005240,
+          "receiver_bytes": 1864749,
+          "total_bytes": 2869989
+        },
+        {
+          "n": 16384,
+          "nn": 14,
+          "threads": 8,
+          "total_ms": 443.8,
+          "sender_bytes": 1005240,
+          "receiver_bytes": 1864749,
+          "total_bytes": 2869989
+        },
+        {
+          "n": 16384,
+          "nn": 14,
+          "threads": 8,
+          "total_ms": 519.6,
+          "sender_bytes": 1005240,
+          "receiver_bytes": 1864749,
+          "total_bytes": 2869989
+        }
+      ]
+    },
+    {
+      "n": 65536,
+      "nn": 16,
+      "threads": 8,
+      "total_ms": 1468.1,
+      "sender_bytes": 3953413,
+      "receiver_bytes": 4710741,
+      "total_bytes": 8664154,
+      "median_total_ms": 1468.1,
+      "trials": [
+        {
+          "n": 65536,
+          "nn": 16,
+          "threads": 8,
+          "total_ms": 1468.1,
+          "sender_bytes": 3953413,
+          "receiver_bytes": 4710741,
+          "total_bytes": 8664154
+        },
+        {
+          "n": 65536,
+          "nn": 16,
+          "threads": 8,
+          "total_ms": 1559.8,
+          "sender_bytes": 3953413,
+          "receiver_bytes": 4710741,
+          "total_bytes": 8664154
+        },
+        {
+          "n": 65536,
+          "nn": 16,
+          "threads": 8,
+          "total_ms": 1419.2,
+          "sender_bytes": 3953413,
+          "receiver_bytes": 4710741,
+          "total_bytes": 8664154
+        }
+      ]
+    }
+  ]
+}
