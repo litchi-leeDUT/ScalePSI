@@ -9,7 +9,7 @@ Our C++20 implementation (available at \url{https://github.com/litchi-leeDUT/Sca
 
 \begin{table}[t]
 \centering\footnotesize
-\caption{Complete eight-stage dealer-free \ScalePSI cost breakdown at $n=2^{16}$ (8 threads per party, LAN). Runtimes come from one unified end-to-end execution (2.81~GiB Alice and 2.58~GiB Bob peak RSS; all tested outputs passed SPDZ MAC verification); communication reports exact baseline standalone protocol bytes (excluding the 1.06~MB Stage~3 power-chain inverse-binding increment included in our 3.81~GB batched WAN runs and separately provisioned downstream triples).}\label{tab:cost}
+\caption{Eight-stage dealer-free \ScalePSI cost at $n=2^{16}$ (8 threads/party, LAN; unified run, 2.81/2.58~GiB peak RSS, all SPDZ MACs verified). Bytes report the baseline standalone schedule (excluding the 1.06~MB Stage~3 power-chain inverse-binding increment in our 3.81~GB batched WAN runs and separately provisioned downstream triples).}\label{tab:cost}
 \setlength{\tabcolsep}{3.0pt}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
@@ -175,8 +175,8 @@ Fig.~\ref{fig:invariance}(a) sweeps $|X\cap Y|\in\{0,\allowbreak 1,\allowbreak 9
 \paragraph{Downstream Authenticated SPDZ Circuits and Integer Semantics}
 Over $\F_{2^{128}}$, both downstream circuits compute exact unsigned integer arithmetic on $[f_i^*]\in\{0,1\}$~\eqref{eq:out} via Boolean SPDZ Beaver AND gates under $\omega_\A+\omega_\B$ (provisioned separately from Table~\ref{tab:cost}; as noted in Section~\ref{sec:model}, generating them via Stage~2--3's $g=2$ output blocks costs $34$~B/triple):
 \begin{itemize}[leftmargin=*,nosep]
-  \item \textbf{Threshold} $\ind\{\sum_{i<n} f_i^*\ge \tau\}$: a 3:2 carry-save adder tree, 17-bit ripple-carry adder, and 17-bit comparator open only 1 decision bit (186 rounds, $65{,}552$ triples, $\approx 2.23$~MB or $<0.05\%$ relative to the 4.57~GB standalone offline schedule). At $\tau=100$, it outputs 0 for $|X\cap Y|=99$ and 1 for 100 in \textbf{72--103~ms} LAN (\textbf{3.79~s} WAN-100M; \textbf{45.3~KB} online), giving \textbf{1.06--1.09~s} LAN and \textbf{6.70--6.71~s} WAN-100M Join+Threshold online time.
-  \item \textbf{Weighted sum} $\sum_{i<n} w_i f_i^*$: multiplies 8-bit weights $w_i\in[0,255]$ by $[f_i^*]$ and sums all $8n$ partial bits via carry-save addition into a 25-bit unsigned integer (24 bits suffice for $65{,}536\cdot 255<2^{24}$, plus 1 alignment bit; $1.05\times 10^6$ triples, $\approx 35.6$~MB or $<0.8\%$ relative to 4.57~GB standalone; verified at 16,192 for $|X\cap Y|=128$) in \textbf{221~ms} LAN (\textbf{3.54~s} WAN-100M; \textbf{600.9~KB} online), giving \textbf{1.08~s} LAN and \textbf{6.34~s} WAN-100M end-to-end online time.
+  \item \textbf{Threshold} $\ind\{\sum_{i<n} f_i^*\ge \tau\}$: a 3:2 carry-save adder tree, 17-bit ripple-carry adder, and 17-bit comparator open 1 bit (186 rounds, $65{,}552$ triples, $\approx 2.23$~MB or $<0.05\%$ of the 4.57~GB standalone schedule). At $\tau=100$, it outputs 0 for $|X\cap Y|=99$ and 1 for 100 in \textbf{72--103~ms} LAN (\textbf{3.79~s} WAN-100M; \textbf{45.3~KB} online), giving \textbf{1.06--1.09~s} LAN and \textbf{6.70--6.71~s} WAN-100M Join+Threshold time.
+  \item \textbf{Weighted sum} $\sum_{i<n} w_i f_i^*$: multiplies 8-bit weights $w_i\in[0,255]$ by $[f_i^*]$ and sums all $8n$ bits via carry-save addition into a 25-bit unsigned integer (24 bits suffice for $65{,}536\cdot 255<2^{24}$, plus 1 alignment bit; $1.05\times 10^6$ triples, $\approx 35.6$~MB or $<0.8\%$ of 4.57~GB standalone; verified 16,192 at $|X\cap Y|=128$) in \textbf{221~ms} LAN (\textbf{3.54~s} WAN-100M; \textbf{600.9~KB} online; \textbf{1.08~s} LAN / \textbf{6.34~s} WAN-100M end-to-end).
 \end{itemize}
 
 \paragraph{Active Deviation Testing and Scope Boundaries}
