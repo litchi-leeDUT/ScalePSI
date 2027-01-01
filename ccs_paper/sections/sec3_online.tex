@@ -1,0 +1,177 @@
+\section{Online Polynomial Join and Private Return}\label{sec:join}
+
+Fig.~\ref{fig:arch} provides an end-to-end architectural overview of \ScalePSI across all eight stages and downstream SPDZ computation. We first present the online protocol (Stages~4--8), assuming four classes of authenticated correlations prepared during preprocessing: (1) restricted input and hash masks together with private Bene\v{s} switch controls and inverse switch labels for placement; (2) Alice's secret nonzero roots $r_i\in F^*$, their authenticated powers $[r_i^j]$, Bob's bucket coefficient masks $[B_{gj}]$, and the $ND$ mixed products $[r_i^j B_{g_i j}]$ for polynomial evaluation; (3) per-party bit masks and $251N$ precomputed gate products for the five-layer zero test; and (4) routed return masks along with SPDZ-domain copies and products for output delivery. Section~\ref{sec:offline} constructs all four classes directly between the two parties.
+
+\begin{figure*}[t]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth, font=\footnotesize,
+  node distance=6mm and 7mm,
+  box/.style={rounded corners=3.5pt, align=center, minimum height=10.5mm, inner xsep=6.5pt, inner ysep=4pt, line width=0.8pt},
+  off/.style={box, fill=white, draw=scaleSlate!85},
+  on/.style={box, fill=white, draw=scaleBlue!90},
+  privA/.style={box, fill=scaleAmberBg, draw=scaleAmber!90},
+  privB/.style={box, fill=scalePlumBg, draw=scalePlum!90},
+  ds/.style={box, fill=scaleGreenBg, draw=scaleGreen!90},
+  arr/.style={->, line width=0.85pt, draw=scaleInk!85, rounded corners=3pt},
+  corr/.style={->, dashed, line width=0.8pt, draw=scaleSlate!90, rounded corners=3pt},
+  bandlbl/.style={font=\scriptsize\bfseries, inner xsep=5pt, inner ysep=1.8pt, rounded corners=2pt}
+]
+\definecolor{scaleBlue}{HTML}{1B4F9C}
+\definecolor{scaleBlueBg}{HTML}{EDF4FC}
+\definecolor{scaleSlate}{HTML}{475569}
+\definecolor{scaleSlateBg}{HTML}{F1F5F9}
+\definecolor{scaleAmber}{HTML}{C2590A}
+\definecolor{scaleAmberBg}{HTML}{FFF4EB}
+\definecolor{scalePlum}{HTML}{8E3B63}
+\definecolor{scalePlumBg}{HTML}{FAF0F5}
+\definecolor{scaleGreen}{HTML}{1B7F5C}
+\definecolor{scaleGreenBg}{HTML}{E8F6F1}
+\definecolor{scaleInk}{HTML}{1E293B}
+
+% Row 1: Offline Preprocessing
+\node[off] (s1) {\textcolor{scaleSlate}{\textbf{Stage 1: Registration}}\\P-256 Base OT + Toeplitz Audit\\(3,562 identities)};
+\node[off, right=11mm of s1] (s2) {\textcolor{scaleSlate}{\textbf{Stage 2: GGM Windows}}\\1,971 Field/Bit Blocks, Restrictions\\\& Dual-Group Smoothing};
+\node[off, right=11mm of s2] (s3) {\textcolor{scaleSlate}{\textbf{Stage 3: Products \& Routing}}\\Aux.\ Banks, Bene\v{s} $\sigma$, Main $ND$ Table\\(3 Global Barriers)};
+
+% Row 2: Private Inputs + Online Stages 4-7
+\node[privA, below=12.5mm of s1, xshift=-10mm] (inA) {\textcolor{scaleAmber}{\textbf{Alice Input}} $X=(x_i)$\\Cuckoo matching $\pi$,\\$u_i=z_i/r_i$, $\hat\pi=\pi\circ\sigma^{-1}$};
+\node[privB, below=4.5mm of inA] (inB) {\textcolor{scalePlum}{\textbf{Bob Input}} $Y=(y_i)$\\Bucket polys $P_g(T)$,\\$e_{gj}=P_{gj}+B_{gj}$};
+
+\node[on, right=11.5mm of inA, yshift=-6.2mm] (s45) {\textcolor{scaleBlue}{\textbf{Stages 4--5: Bind \& Eval}}\\Shared hash $L(T)$ via additive FFT;\\local $[v_i]=[P_{g_i}(z_i)]$ (Eq.~\ref{eq:scaled})};
+\node[on, right=8.5mm of s45] (s6) {\textcolor{scaleBlue}{\textbf{Stage 6: Input \& Root Checks}}\\Degree-34 VOLE-ZK:\\Eqs.~\eqref{eq:hash}--\eqref{eq:roots} (330~KB)};
+\node[on, right=8.5mm of s6] (s7) {\textcolor{scaleBlue}{\textbf{Stage 7: Zero Test}}\\5-Layer AND-Tree\\$[v_i]\to\bar f_i=f_i\oplus m_i$};
+
+% Row 3: Stage 8 & Downstream SPDZ Circuits
+\node[on, below=8.5mm of s7, xshift=-7mm] (s8) {\textcolor{scaleBlue}{\textbf{Stage 8: Private Return \& Refresh}}\\Return check~\eqref{eq:return} (67~KB), mask cancel, $\hat\pi$,\\SPDZ $[f_i^*],[Z_i]$ (Eq.~\ref{eq:out}) \& 6-record refresh};
+\node[ds, left=25mm of s8] (ds) {\textcolor{scaleGreen}{\textbf{Downstream SPDZ Circuits}}\\Carry-save adder tree \& comparator over $[f_i^*]$:\\Threshold $\ind\{|X\cap Y|\ge\tau\}$ / Weighted Sum};
+
+% Clean connectors
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[corr] (s3.south) -- ++(0,-5.0mm) -| (s45.north);
+\draw[corr] (s3.south) -- ++(0,-5.0mm) -| (s7.north);
+\draw[arr, draw=scaleAmber!90] (inA.east) -- ++(4.8mm,0) |- ([yshift=2.4mm]s45.west);
+\draw[arr, draw=scalePlum!90] (inB.east) -- ++(4.8mm,0) |- ([yshift=-2.4mm]s45.west);
+\draw[arr, draw=scaleBlue!90] (s45) -- (s6);
+\draw[arr, draw=scaleBlue!90] (s6) -- (s7);
+\draw[arr, draw=scaleBlue!90] (s7.south) -- (s7.south |- s8.north);
+\draw[arr, draw=scaleGreen!90, line width=1.0pt] (s8.west) -- node[above, align=center, font=\scriptsize, text=scaleGreen!90!black] {$[f_i^*],\,[Z_i]$\\under $\omega_\A{+}\omega_\B$} (ds.east);
+
+% Soft background grouping panels
+\begin{scope}[on background layer]
+  \node[fit=(s1)(s2)(s3), fill=scaleSlateBg!75, draw=scaleSlate!45, dashed, line width=0.7pt, rounded corners=4.5pt, inner sep=6.5pt] (offbox) {};
+  \node[bandlbl, fill=scaleSlate!14, text=scaleSlate, anchor=south west] at ([xshift=4pt, yshift=1.5pt]offbox.north west) {Offline Preprocessing (Dealer-Free, Input-Independent; BDOZ + SPDZ Keys)};
+  \node[fit=(inA)(inB)(s45)(s6)(s7)(s8), fill=scaleBlueBg!55, draw=scaleBlue!45, dotted, line width=0.8pt, rounded corners=4.5pt, inner sep=6.5pt] (onbox) {};
+  \node[bandlbl, fill=scaleBlue!12, text=scaleBlue, anchor=north west] at ([xshift=4pt, yshift=-2pt]onbox.south west) {Online Protocol (14.87~MB, 40 Parallel Rounds; Hidden $|X\cap Y|$)};
+\end{scope}
+\end{tikzpicture}}
+\caption{End-to-end architecture of \ScalePSI. Solid arrows denote online data flow; dashed arrows supply authenticated preprocessed correlations; colors distinguish offline preprocessing (slate), Alice's private inputs (amber), Bob's private inputs (plum), online authenticated steps (cobalt), and downstream SPDZ circuits (emerald).}\label{fig:arch}
+\Description{Architecture block diagram showing offline preprocessing stages 1 to 3 feeding online stages 4 to 8 and downstream SPDZ threshold and weighted-sum circuits.}
+\end{figure*}
+
+\subsection{Input Binding, Cuckoo Placement, and Scaled Evaluation}
+
+\paragraph{Input Binding and Shared Hash}
+Each party binds its $n$ keys using low-127-bit restricted masks. Both parties then commit to and open independent seeds defining a shared random polynomial $L\in F[T]$ of degree below $n$. Set $G(T)=T(T+1)$, $H(T)=1+G(T)L(T)$, and $h(x)=H(x)/G(x)$ on real keys. The low nine bits $\ell(x)=L_9(h(x))$ select a left bucket in $[0,511]$ and the next nine bits $s(x)=512+J_9(h(x))$ select a right bucket in $[512,1023]$. Using a direct-sum mask $r=r_{\rm ker}+\sum_{b<18}2^b r_b$, where $r_{\rm ker}$ has 18 low zero bits and $(r_b)_{b<18}$ are fresh bit lines, publishing a single offset $d=h(x)+r$ simultaneously binds $[h(x)]$, $[\ell(x)]$, and $[s(x)]$ via the linear projections $d$, $L_9(d)$, and $512+J_9(d)$.
+
+\paragraph{Placement and Shared-Coefficient Evaluation}
+Alice defines her padded input vector $x'\in F^N$ by setting $x'_j=x_j$ for $j<n$ and $x'_j=1$ for $n\le j<N$, and computes a maximum bipartite matching~\cite{cuckoo} assigning each $x_i$ to one slot in bucket $\ell(x_i)$ or $s(x_i)$ across $N=66{,}048$ slots ($512$ buckets of 65 slots and $512$ of 64), filling unused slots with $1$. Write $\pi:[N]\to[N]$ for the bijection from slots to padded input indices, $z_i=x'_{\pi(i)}$, and $g_i$ for the bucket of slot $i$. Bob inserts each $y\in Y$ into \emph{both} candidate buckets and forms
+\[
+  P_g(T)=\prod_{y\in Y_g}(1+T/y)=1+\sum_{j=1}^{D} P_{gj}T^j,\qquad D=229,
+\]
+aborting if placement is infeasible or any bucket exceeds degree $D$.
+
+Alice publishes one masked query ratio $u_i=z_i/r_i$ per slot ($N$ field elements), and Bob publishes one masked coefficient $e_{gj}=P_{gj}+B_{gj}$ per bucket and degree ($KD$ field elements). Both parties then compute locally:
+\begin{equation}\label{eq:scaled}
+  [v_i] = [1] + \sum_{j=1}^{D} u_i^j\big([p_{ij}B_{g_i j}] + e_{g_i j}[p_{ij}]\big) = [P_{g_i}(z_i)],
+\end{equation}
+where $p_{ij}=r_i^j$. Since $u_i^j r_i^j(B_{g_i j}+e_{g_i j})=z_i^j P_{g_i j}$,~\eqref{eq:scaled} yields an authenticated share of $P_{g_i}(z_i)$ while keeping every power $p_{ij}$ and mixed product secret. Crucially, multiplying $[p_{i1}]=[r_i]$ by the public ratio $u_i$ yields the exact authenticated query share $[z_i]=u_i[p_{i1}]$ checked directly in~\eqref{eq:hash}--\eqref{eq:perm} (with low-127-bit input range enforced by the restricted masks), while Stage~3 enforces $r_i\in F^*$ and all high-degree power relations $p_{i,j+1}=p_{ij}r_i$ ($1\le j<D$) via a folded degree-2 VOLE-ZK check (Section~\ref{sec:prod}), preventing malicious Alice from evaluating forged linear functionals of Bob's coefficients $P_{gj}$. Every slot in bucket $g$ shares the same $D$ coefficient offsets $e_{gj}$, compressing online coefficient traffic from $ND$ (242.0~MB) to $KD$ (3.75~MB).
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ hdr/.style={minimum width=2.55cm,minimum height=5.4mm,rounded corners=2.5pt,fill=rBlueBg,draw=rBlue!35,font=\footnotesize\bfseries,text=rBlue},
+ pill/.style={rounded corners=2pt,fill=rSlateBg,draw=rSlate!35,font=\scriptsize\bfseries,text=rSlate,inner xsep=4.5pt,inner ysep=1.5pt},
+ cell/.style={minimum width=2.55cm,minimum height=5.4mm,rounded corners=2.5pt,draw=rSlate!45,fill=rSlateBg!55,inner sep=0pt,text=rInk},
+ active/.style={draw=rBlue,fill=rBlueBg,line width=0.95pt,text=rBlue},
+ muted/.style={draw=rSlate!35,fill=rSlateBg!30,text=rSlate!75},
+ link/.style={->,draw=rSlate!48,line width=0.55pt},
+ track/.style={->,draw=rBlue,line width=1.25pt,preaction={draw=white,line width=3.2pt,-}}]
+\definecolor{rBlue}{HTML}{1B4F9C}
+\definecolor{rBlueBg}{HTML}{EBF3FC}
+\definecolor{rSlate}{HTML}{475569}
+\definecolor{rSlateBg}{HTML}{F1F5F9}
+\definecolor{rInk}{HTML}{1E293B}
+
+\foreach \x/\t in {0/{Bucket slots},4.35/{Return positions},8.7/{Input order}}{
+ \node[hdr] at (\x,.82) {\t};}
+\node[pill] at (2.175,.36) {private $\sigma$};
+\node[pill] at (6.525,.36) {public $\hat\pi=\pi{\circ}\sigma^{-1}$};
+\foreach \i/\key/\flag/\out in {0/{x_2}/{\bar f_2}/{[f_1]},1/{x_0}/{\bar f_0}/{[f_3]},2/{1}/{\bar f_3}/{[f_0]},3/{x_1}/{\bar f_1}/{\mathrm{discard}}}{
+ \node[cell] (s\i) at (0,-.66*\i) {$z_{\i}=\key$};
+ \node[cell] (r\i) at (4.35,-.66*\i) {$b_{\i}=\flag$};
+ \node[cell] (o\i) at (8.7,-.66*\i) {$\i\ \ \out$};}
+\node[cell,muted] at (o3) {$3\ \ \mathrm{discard}$};
+\node[cell,active] at (s0) {$\mathbf{z_0=x_2}$};
+\node[cell,active] at (r1) {$\mathbf{b_1=\bar f_0}$};
+\node[cell,active] at (o2) {$\mathbf{2\ \ [f_0]}$};
+\foreach \i/\j in {1/3,2/0,3/2}{\draw[link] (s\i.east) -- (r\j.west);}
+\foreach \i/\j in {0/3,2/1,3/0}{\draw[link] (r\i.east) -- (o\j.west);}
+\draw[track] (s0.east) -- (r1.west);
+\draw[track] (r1.east) -- (o2.west);
+\end{tikzpicture}}
+\caption{Private return for three keys and one padding slot. Slot $0$ carries $x_2$; its masked flag moves via secret $\sigma$ to position $1$, where the routed mask cancels on shares, and public $\hat\pi=\pi\circ\sigma^{-1}$ restores row $2$ while keeping $\pi$ hidden.}\label{fig:route}
+\Description{Diagram illustrating private return routing from four bucket slots through a private permutation sigma to return positions and then via public permutation pi-hat back to Alice's original input order.}
+\end{figure}
+
+\subsection{Polynomial Input Certification}
+
+Before revealing match flags, each party must prove that its committed keys are valid and distinct, its hash labels match $L(T)$, and its bucket placements or database polynomial roots were formed honestly. For a bound list $z$ of length $m$ ($N$ for Alice and $n$ for Bob), define $A(T)=\prod_i(T+z_i)$, $A_i(T)=\prod_{j\ne i}(T+z_j)$, and $C(T)=(T+1)^{m-n}$. The prover binds Lagrange weights $w_i$ ($w_i=1/A'_{\rm real}(z_i)$ on real keys and $0$ on padding), hash values $h_i$, and the endpoints $Q_z(0),Q_z(1)$ of a linear quotient $Q_z$. Putting $U=\sum_i w_i A_i$ and $V=\sum_i w_i h_i A_i$, the verifier checks
+\begin{equation}\label{eq:hash}
+  U = C,\qquad G V + H C = Q_z A.
+\end{equation}
+Preprocessing binds Alice's uniform secret permutation $\sigma$ of $[N]$. Alice publishes $\hat\pi=\pi\circ\sigma^{-1}$ (Fig.~\ref{fig:route}). Using the bound bucket segments $\ell_i,s_i$, the verifier tests three polynomial identities over $F[a,\xi]$:
+\begin{align}
+  (z_i+1)(\ell_i+g_i)(s_i+g_i) &= 0, \label{eq:place}\\
+  \prod_{i<N}(a+\xi\sigma(i)+z_i) &= \prod_{j<N}(a+\xi j+x'_{\hat\pi(j)}), \label{eq:perm}\\
+  \prod_{g<K} P_g(a+\xi g) &= Q_Y(0)^2 \prod_{j<n}(y_j+a+\xi\ell_j)(y_j+a+\xi s_j). \label{eq:roots}
+\end{align}
+
+\begin{lemma}\label{lem:bind}
+If~\eqref{eq:hash}--\eqref{eq:roots} hold as formal identities, then all real keys are valid and distinct, Bob inserted both copies of every key with its prescribed bucket labels, and $v_i=0$ in~\eqref{eq:scaled} if and only if slot $i$ holds a matching real key.
+\end{lemma}
+\begin{proof}
+Comparing monic linear factors in $a$ in~\eqref{eq:perm} enforces $z_i=x'_{\hat\pi(\sigma(i))}$ and rules out indices $\ge N$. In~\eqref{eq:hash}, a repeated root distinct from $1$ annihilates $U$ while leaving $C$ nonzero; evaluating $GV+HC=Q_z A$ at $T=0$ excludes zero roots; and if $1$ had multiplicity $b>m-n$, both $GV$ and $Q_z A$ would carry $(T+1)^b$ while $HC$ has exact multiplicity $m-n$. Hence padding is exact, $U(z_i)=C(z_i)\ne 0$ at every real key, and $h_i=H(z_i)/G(z_i)$, so~\eqref{eq:place} enforces legal bucket placement. For Bob, $Q_Y(0)=1/\prod_j y_j$; substituting $a=y+\xi g$ in~\eqref{eq:roots} forces $P_g(y)=0$ for every required pair, while degree equality and constant term $1$ rule out extraneous roots. Because $1\notin Y$, \eqref{eq:scaled} vanishes if and only if $z_i\in Y$.
+\end{proof}
+
+\subsection{Degree-34 Private Checks and Shared Openings}\label{sec:checks}
+
+Each of the three polynomial consistency checks enforces a strict four-step order: (1) all primary witnesses (keys, hashes, weights, bucket labels, permutation positions, and bucket coefficients) are locked via BDOZ offsets prior to any challenge; (2) the verifier draws random $t\in F$ (high bit 1) for~\eqref{eq:hash} and independent $(a,\xi)\in F^2$ for~\eqref{eq:perm}--\eqref{eq:roots}; (3) the prover binds intermediate 32-factor endpoints $(A,U,V)\leftarrow(A(t+z), U(t+z)+Aw, V(t+z)+Awh)$ (and analogously for the product chains), whose recurrence checks prevent post-point witnesses from altering the fixed underlying polynomial identity; and (4) an independent folding challenge $\rho$ combines all $M$ degree-34 constraints into one VOLE-ZK check. Soundness thus decomposes into the Schwartz--Zippel error ($\le 2d'/q$~\cite{schw}, with $d'\le N$ for Alice's~\eqref{eq:hash}--\eqref{eq:perm} and Stage~8's~\eqref{eq:return}, and $d'\le KD+2n=365{,}568$ for Bob's~\eqref{eq:roots}) plus the folding error ($\le (M-1)/q$, with $M=76{,}371$ for Alice, $M=10{,}276$ for Bob, and $M=4{,}129$ for Stage~8 return).
+
+\paragraph{Private Degree-$d$ Response}
+Following VOLE-ZK~\cite{wolv,qs}, each bound value $v$ is represented as $m+Sv$ and each public constant $b$ as $Sb$, homogenized to degree $d$ ($d=2$ for local quadratic checks and $d=34$ for 32-factor online recurrences). Folding $M$ constraints by Horner evaluation at fresh $\rho$ and adding $\sum_{j=0}^{d-2} S^j(m_j+Su_j)$ from fresh masks produces a polynomial $P(S)$. The prover sends $P$'s evaluations at the binary embeddings of $0,\ldots,d-1$; the verifier interpolates $R$ ($\deg R<d$) and verifies $R(k)=P(k)$ from its verification columns. A nonzero residual cancels with probability at most $(M-1)/q$, and any nonzero $P-R$ specifies at most $d$ candidate keys. Against a corrupt verifier holding key $c$, the fresh masks contribute a uniform term $(S+c)W(S)$ ($\deg W\le d-2$), enabling exact simulation from $P(c)$.
+
+\paragraph{Authenticated Shared Opening}
+To open a shared vector, both parties first exchange their local value shares (defining the declared sum $z$), then commit with independent 256-bit salts to their local MAC residual vectors, reveal the salts, and check the peer's commitment against their own residual. For intended total $v$, declared value $z$, keys $c,k$, and tags $\ell_C,\ell_H$,
+\begin{equation}\label{eq:open}
+  \ell_H + kz = \ell_C + cz + (c+k)(v+z).
+\end{equation}
+Any erroneous coordinate produces $v+z\ne 0$, uniquely fixing one candidate key $k$.
+
+\subsection{Five-Layer Zero Test and Private Return}\label{sec:return}
+
+To obtain secret match flags $f_i=\ind\{v_i=0\}$ while keeping every $v_i$ hidden, the parties open $v_i$ masked by 128 fresh shared bits, complement the public bits, and evaluate a five-layer AND-tree of widths $128\to 43\to 15\to 5\to 2\to 1$ comprising 42, 14, 5, 1, and 0 ternary gates and 1, 0, 0, 1, and 1 binary gates per slot. Each gate with input indices $J$, public masked bits $d_j$, masks $m_j$, and fresh output mask $m'$ opens $m'+\prod_{j\in J}(m_j+d_j)$ from precomputed subset products (65 output masks and $65+3(42+14+5+1)=251$ bit products per slot, i.e., $518{,}064$ packed 32-bit products), authenticating every layer before advancing. The final layer outputs public masked flags $\bar f_i = f_i + m_i$.
+
+To restore Alice's original input order while keeping the cuckoo permutation $\pi$ hidden, Alice binds private bits $b_j$ before fresh $a,\xi$ and proves the return identity
+\begin{equation}\label{eq:return}
+  \prod_{i<N}(a+\xi\sigma(i)+\bar f_i) = \prod_{j<N}(a+\xi j+b_j),
+\end{equation}
+enforcing $b_{\sigma(i)}=\bar f_i$. Preprocessed forward Bene\v{s} routing places $m_i$ at $\sigma(i)$; cancelling it on shares and applying public $\hat\pi$ restores Alice's original row order and discards padded positions ($j\ge n$, leaving only rows $i<n$). For each real row $i<n$, the parties open $c_i=f_i^*+b_i^*$ with a fresh bit $b_i^*$ copied into the SPDZ output domain, obtaining both the SPDZ-authenticated binary match indicator $[f_i^*]$ and the matched-key share $[Z_i]$ under $\omega_\A+\omega_\B$ from input mask $q_i$ ($d_i=x_i+q_i$):
+\begin{equation}\label{eq:out}
+  [f_i^*] = [b_i^*] + [c_i],\qquad
+  [Z_i] = [q_i b_i^*] + d_i[b_i^*] + c_i([q_i] + [d_i]) = [x_i f_i^*].
+\end{equation}
+Thus $v_i$ denotes the internal bucket evaluation, $f_i=\ind\{v_i=0\}$ the slot-level match bit, $f_i^*$ the row-aligned SPDZ match indicator, and $Z_i=x_i f_i^*$ the matched-key output in~\eqref{eq:ideal}. A strictly ordered six-record refresh (commitments, openings, and confirmations from Alice and Bob) derives a common joint refresh mask $M=(M_f,M_Z)\in\mathcal{T}=\{0,1\}^n\times F^n\times F^n\times F^n$ locally from the opened seed pair via domain-separated RO expansion, and adds $M_f$ to $[f^*]$ and $M_Z$ to $[Z]$ on both sides. Expanding both masks from the same seed adds zero wire bytes and zero rounds while ensuring that honest release of the joint output $T$ occurs if and only if both confirmations succeed.

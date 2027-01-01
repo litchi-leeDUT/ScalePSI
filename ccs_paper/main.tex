@@ -1,0 +1,127 @@
+% ACM CCS Submission / Preprint Format
+% For double-blind review: add "anonymous" to \documentclass options and anonymize the repository URL.
+\documentclass[sigconf,review]{acmart}
+
+\settopmatter{printacmref=false, printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[ACM CCS]{ACM SIGSAC Conference on Computer and Communications Security}{Submission}{Under Review}
+\pagestyle{plain}
+
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{pifont}
+\usepackage{subcaption}
+\usepackage{xspace}
+\usepackage{enumitem}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\A}{\mathsf{A}}
+\newcommand{\B}{\mathsf{B}}
+\newcommand{\I}{\mathcal{F}_{\mathrm{join}}}
+\newcommand{\DDH}{\operatorname{Adv}^{+}_{\mathrm{DDH}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\ScalePSI}{\textsc{ScalePSI}\xspace}
+
+\begin{document}
+
+\title{ScalePSI: Maliciously Secure Authenticated Circuit-PSI with Hidden Intersection Cardinality}
+
+\author{Zhiyi Li}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{litchili@zju.edu.cn}
+
+\author{Tianpei Lu}
+\authornote{Corresponding author.}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{lutianpei@zju.edu.cn}
+
+\author{Zhan Qin}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{qinzhan@zju.edu.cn}
+
+\author{Yuejin Du}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{du_yuejin@zju.edu.cn}
+
+\author{Kui Ren}
+\affiliation{%
+  \institution{Zhejiang University}
+  \city{Hangzhou}
+  \country{China}
+}
+\email{kuiren@zju.edu.cn}
+
+\renewcommand{\shortauthors}{Z. Li et al.}
+
+\begin{abstract}
+Circuit private set intersection (Circuit-PSI) enables two parties to compute an arbitrary function over the intersection of their private sets while keeping matching items secret. Existing dedicated two-party maliciously secure Circuit-PSI protocols, including McPSI (PETS'25) and SH-DOPRF (ACM~CCS'26), decide matches by comparing shuffled oblivious pseudorandom function (OPRF) labels in the clear and thus reveal the exact intersection cardinality $|X\cap Y|$ to both parties, even when the downstream circuit releases only a single threshold bit such as $\ind\{|X\cap Y|\ge\tau\}$.
+
+We present \ScalePSI, to our knowledge the first dedicated two-party maliciously secure Circuit-PSI protocol that hides intersection cardinality while delivering SPDZ-authenticated secret shares of matched keys and binary match indicators in Alice's original input order. \ScalePSI encodes each database bucket as a polynomial evaluated across many private query slots using a single shared vector of masked coefficients, extracts secret match flags via a five-layer full-field zero test, and certifies query placement, database roots, and private return routing via three compact algebraic checks. We prove single-session static malicious security with abort under the decisional Diffie--Hellman (DDH) assumption in the programmable random-oracle model by tracking the joint surviving mass of reused authentication keys under selective abort and smoothing the output message authentication code (MAC) key via dual-group universal hashing, with core algebraic and compositional lemmas mechanized in Lean~4.
+
+In our C++20 evaluation at $n=2^{16}$, \ScalePSI sends 14.87~MB online, reducing online communication by $58.3\%$ relative to McPSI and $88.5\%$ relative to published SH-DOPRF figures. Across 10 trials, its median isolated online runtime is 1.09~s on LAN, 3.09~s on 100~Mbps WAN, and 5.18~s on 50~Mbps WAN—$2.22\times$--$2.87\times$ faster online than McPSI across all three networks, while matching the latency regime of end-to-end semi-honest VOLE-PSI (1.37~s LAN) once preprocessing is ready. Its single-session, dealer-free preprocessing finishes $6.0\times$--$7.9\times$ faster than McPSI on LAN across $n\in\{2^{10},2^{12},2^{14}\}$, and completes at $n=2^{16}$ in 137.1~s on LAN (4.57~GB standalone, 3.81~GB batched) within 2.81~GiB peak memory per party.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002978.10002979.10002981.10011691</concept_id>
+  <concept_desc>Security and privacy~Privacy-preserving protocols</concept_desc>
+  <concept_significance>500</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10002978.10002979.10002982</concept_id>
+  <concept_desc>Security and privacy~Symmetric cryptography and hash functions</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+ <concept>
+  <concept_id>10002978.10002986.10002989</concept_id>
+  <concept_desc>Security and privacy~Formal security models</concept_desc>
+  <concept_significance>300</concept_significance>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Security and privacy~Privacy-preserving protocols}
+\ccsdesc[300]{Security and privacy~Formal security models}
+
+\keywords{Private Set Intersection, Intersection Cardinality Privacy, Malicious Security, Authenticated Secret Sharing, Formal Verification}
+
+\maketitle
+
+\input{sections/sec1_intro}
+\input{sections/sec2_model}
+\input{sections/sec3_online}
+\input{sections/sec4_offline}
+\input{sections/sec5_security}
+\input{sections/sec6_eval}
+\input{sections/sec7_conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\appendix
+\input{sections/app_proofs}
+
+\end{document}

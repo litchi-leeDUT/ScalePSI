@@ -151,6 +151,7 @@ enum class FaultKind {
     WindowTrial,
     Restriction,
     MainLeftSeal,
+    PowerChain,
     AliceInputProof,
     BobRootProof,
     ZeroTestMac,
@@ -165,6 +166,7 @@ inline FaultKind parse_fault(const std::string& s) {
     if (s == "window_trial") return FaultKind::WindowTrial;
     if (s == "restriction") return FaultKind::Restriction;
     if (s == "main_left_seal") return FaultKind::MainLeftSeal;
+    if (s == "power_chain") return FaultKind::PowerChain;
     if (s == "alice_proof") return FaultKind::AliceInputProof;
     if (s == "bob_proof") return FaultKind::BobRootProof;
     if (s == "zerotest_mac") return FaultKind::ZeroTestMac;
@@ -181,6 +183,7 @@ inline std::string fault_name(FaultKind f) {
         case FaultKind::WindowTrial: return "window_trial";
         case FaultKind::Restriction: return "restriction";
         case FaultKind::MainLeftSeal: return "main_left_seal";
+        case FaultKind::PowerChain: return "power_chain";
         case FaultKind::AliceInputProof: return "alice_proof";
         case FaultKind::BobRootProof: return "bob_proof";
         case FaultKind::ZeroTestMac: return "zerotest_mac";

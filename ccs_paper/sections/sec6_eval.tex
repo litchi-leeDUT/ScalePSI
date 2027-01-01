@@ -1,0 +1,183 @@
+\section{Implementation and Evaluation}\label{sec:eval}
+
+We implement the complete eight-stage \ScalePSI protocol and evaluate its end-to-end cost, comparison against state-of-the-art Circuit-PSI protocols, ablations, cardinality invariance, and active-security enforcement.
+
+\subsection{Implementation and Experimental Setup}\label{sec:setup}
+
+\paragraph{Protocol Implementation}
+Our C++20 implementation (available at \url{https://github.com/litchi-leeDUT/ScalePSI}) realizes all eight stages of \ScalePSI from P-256 base OTs through SPDZ output delivery. Field arithmetic over $\F_{2^{128}}$ uses hardware carry-less multiplication (PCLMULQDQ), Montgomery batch inversion~\cite{montgomery}, and parallel Karatsuba multiplication. Punctured GGM trees expand leaves via vectorized AES-NI with cache-tiled AVX2 accumulation, while Alice's cuckoo placement uses Hopcroft--Karp maximum bipartite matching~\cite{hk}. To accelerate online evaluation of the shared hash polynomial $L(T)$ and Lagrange weights $w_i=1/A'_{\rm real}(x_i)$, our implementation pairs a characteristic-2 Cantor/Gao--Mateer additive FFT~\cite{cantor,gaomateer} with Bostan--Lecerf--Schost transposed multipoint evaluation~\cite{bls} (sharing transforms across $L$ and $A'_{\rm real}$ with a single root Newton inversion), overlaps input-only tree construction inside the timed Stage~4--5 window with Stage~4 round trips, and uses in-place zero-test residue buffers over 40 dependency-preserving parallel rounds (with a 68-round serialized mode for ablation). We also implement two downstream SPDZ circuits operating on $[f_i^*]$: a threshold predicate $\ind\{|X\cap Y|\ge\tau\}$ opening one bit, and a row-aligned weighted sum over 8-bit payloads held by Alice.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Complete eight-stage dealer-free \ScalePSI cost breakdown at $n=2^{16}$ (8 threads per party, LAN). Runtimes come from one unified end-to-end execution (2.81~GiB Alice and 2.58~GiB Bob peak RSS; all tested outputs passed SPDZ MAC verification); communication reports exact standalone bidirectional protocol bytes.}\label{tab:cost}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Stage & Alice (MB) & Bob (MB) & Total (MB) & LAN (s)\\
+\midrule
+1. Registration & 24.31 & 24.47 & 48.78 & 0.65\\
+2. Windows \& Restrictions & 690.74 & 914.04 & 1,604.78 & 3.97\\
+3. Products \& Routing & 2,533.13 & 382.53 & 2,915.66 & 132.43\\
+\midrule
+4. Input \& Hash Seed & 1.05 & 1.05 & 2.10 & 0.04\\
+5. Route \& Witnesses & 3.31 & 5.85 & 9.16 & 0.91\\
+6. Input Proofs & 0.17 & 0.17 & 0.33 & 0.55\\
+7. Five-Layer Zero Test & 1.59 & 1.59 & 3.19 & 0.43\\
+8. Return \& Delivery & 0.08 & 0.01 & 0.09 & 0.05\\
+\midrule
+Offline Subtotal & 3,248.17 & 1,321.05 & 4,569.22 & 137.05\\
+Online Subtotal & 6.20 & 8.67 & \textbf{14.87} & \textbf{1.97}\\
+Downstream Threshold & 0.02 & 0.02 & 0.05 & 0.119\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize
+\caption{Comparison with existing Circuit-PSI protocols and generic malicious 2PC (8 threads per party; $n=2^{16}$ unless noted). Online latencies for VOLE-PSI, \ScalePSI, and McPSI report 10-trial medians (IQR in parentheses) across identical two-container TCP LAN, WAN-100M, and WAN-50M profiles.}\label{tab:sota_compare}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccrrrr@{}}
+\toprule
+Protocol & Malicious & Auth. & Hides $|X\cap Y|$ & Order & Online (MB) & LAN (s) & WAN-100M (s) & WAN-50M (s) & Offline\\
+\midrule
+VOLE-PSI~\cite{rs} (EUROCRYPT'21) & \xmark & \xmark & \cmark & \xmark & 8.66 & 1.37 (0.12) & 2.85 (0.08) & 4.19 (0.22) & (total)\\
+MP-SPDZ MASCOT~\cite{mascot} (CCS'16, $n{=}128$) & \cmark & \cmark & \cmark & \xmark & 21.47 & 0.63 (0.01) & 69.69 (0.09) & 134.53 (0.08) & 20.95~GB (77.7~s)\\
+MP-SPDZ MASCOT~\cite{mascot} (CCS'16, $n{=}1024$) & \cmark & \cmark & \cmark & \xmark & --- & 1,889.0 (tot.) & --- & --- & 667.34~GB (tot.)\\
+McPSI~\cite{yang} (PETS'25) & \cmark & \cmark & \xmark & \xmark & 35.65 & 3.14 (0.14) & 6.85 (0.18) & 11.65 (0.50) & 3.78~GB (OOM$^\dagger$)\\
+SH-DOPRF~\cite{sh} (CCS'26)$^\ddagger$ & \cmark & \cmark & \xmark & \cmark & 129.00 & --- & --- & --- & 4.07~GB\\
+\textbf{\ScalePSI (Ours)} & \cmark & \cmark & \cmark & \cmark & \textbf{14.87} & \textbf{1.09} (0.14) & \textbf{3.09} (0.17) & \textbf{5.18} (0.11) & 4.57~GB (137.1~s$^\S$)\\
+\bottomrule
+\end{tabular*}
+\vspace{1pt}
+{\scriptsize MASCOT at $n=128$ reports isolated online medians over 5 LAN / 3 WAN-100M / 3 WAN-50M trials (3,143 rounds); $n=1024$ requires 667.34~GB and 1.13M rounds (infeasible over WAN). $^\dagger$McPSI's offline correlation cache exceeded our 9.7~GiB container memory limit at $n=2^{16}$; online timings measure the isolated online phase (\texttt{--CR 0 --cache 1}). $^\ddagger$Communication taken from~\cite[Table~1]{sh}; public source code is unavailable. $^\S$LAN standalone offline; batched live offline (3.81~GB, including Stage~3 power-chain checks) runs in 609.0~s on WAN-100M and 1,077.4~s on WAN-50M.}
+\end{table*}
+
+\paragraph{Cryptographic Instantiation}
+We separate two security layers explicitly: Theorem~\ref{thm:main} proves security of the abstract protocol under DDH in the PROM, whereas our C++20 implementation instantiates base OTs with NIST P-256 PVW transfers, commitments and refresh expansion with domain-separated SHA-256, and GGM tree expansion with fixed-key AES-128 Davies--Meyer tweakable circular correlation-robust (TCCR) hashing ($H(x,t)=\mathsf{AES}_K(x\oplus t)\oplus x\oplus t$) using disjoint per-tree, per-window tweaks~\cite{ferret} under the fixed-key AES ideal-cipher assumption.
+
+\paragraph{Experimental Environment}
+All live benchmarks execute on an Intel Core i7-12700H processor (14 cores / 20 threads with AVX2, PCLMULQDQ, AES-NI, and SHA-NI) running Linux with 9.7~GiB of container memory. Alice and Bob execute in two isolated Ubuntu~24.04 containers communicating over a virtual Ethernet bridge with kernel-level bandwidth and round-trip latency shaping enforcing three standard network settings: \textbf{LAN} (10~Gbps, 0.2~ms RTT), \textbf{WAN-100M} (100~Mbps, 40~ms RTT), and \textbf{WAN-50M} (50~Mbps, 80~ms RTT). Each party runs with 8 threads unless noted otherwise. For the core $n=2^{16}$ online comparison across LAN, WAN-100M, and WAN-50M, we execute 10 independent trials per configuration and report the median and interquartile range (IQR), alongside peak resident set size (RSS).
+
+\paragraph{Comparison Baselines}
+We compile and evaluate three open-source protocols in the same two-container environment, complemented by published communication figures for SH-DOPRF~\cite{sh}; all malicious baselines target 128-bit computational and 40-bit statistical security (communication uses decimal KB/MB/GB; memory uses binary MiB/GiB):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{McPSI~\cite{yang} (PETS'25):} Official C++ code over LAN/WAN at $n\in\{2^{10},2^{12},2^{14},2^{16}\}$. McPSI achieves fairness and multi-session amortized preprocessing while exposing $|X\cap Y|$ and dropping input order, whereas \ScalePSI proves single-session malicious security with abort while hiding $|X\cap Y|$ and preserving input order. At $n=2^{16}$, McPSI's offline cache exceeded our 9.7~GiB shared container memory limit; online timings for both protocols therefore measure 10 isolated online trials (using McPSI's built-in \texttt{--CR 0 --cache 1} mode, executing the identical online protocol over initialized correlation buffers), while full offline preprocessing and peak RSS are measured across $n\in\{2^{10},2^{12},2^{14}\}$.
+  \item \textbf{VOLE-PSI~\cite{rs} (EUROCRYPT'21):} Official Circuit-PSI over the same two-container TCP profiles (10 trials, 8 threads) as a semi-honest, unauthenticated reference.
+  \item \textbf{MP-SPDZ MASCOT~\cite{mascot,mpspdz} (CCS'16/20):} Generic malicious 2PC oblivious radix sort (32-bit keys, 128-bit field) at $n\in\{64,\allowbreak 128,\allowbreak 1024\}$ (isolated online LAN/WAN at $n=128$ via file preprocessing).
+  \item \textbf{SH-DOPRF~\cite{sh} (ACM~CCS'26):} Bidirectional communication from~\cite[Table~1]{sh} (public source code unavailable).
+\end{itemize}
+
+\subsection{Protocol Costs}
+
+Table~\ref{tab:cost} reports bidirectional protocol-layer communication and wall-clock runtimes from a single unified dealer-free execution at $n=2^{16}$ on LAN. Complete preprocessing finishes in \textbf{137.05~s} (dominated by generating the $ND$-entry mixed-product table in 132.43~s), followed immediately by a \textbf{1.97~s} cold online join and a \textbf{118.7~ms} downstream threshold circuit, with peak resident memory of 2.81~GiB (Alice) and 2.58~GiB (Bob). As in SPDZ, MASCOT, McPSI, and SH-DOPRF, preprocessing is independent of $X$ and $Y$, targeting latency-critical online deployments that precompute correlations during off-peak intervals and execute the 14.87~MB online join on demand.
+
+Streaming Stage~2 window expansions directly into Stage~3's batched correlation builders—transmitting compact punctured GGM tree seeds on the fly and avoiding standalone Stage~2 openings forwarded into Stage~3—reduces live offline wire traffic from 4.57~GB to 3.81~GB (2.79~GB Alice$\to$Bob, 1.02~GB Bob$\to$Alice, saving 757~MB; we conservatively report 4.57~GB against SH-DOPRF). Adding Stage~3's quadratic power-chain check adds only 1.06~MB ($N$ inverse bindings plus 32~B response); over WAN, full batched preprocessing finishes in \textbf{609.0~s} on WAN-100M and \textbf{1,077.4~s} on WAN-50M (within the same 2.81/2.58~GiB peak RSS), confirming that \ScalePSI targets off-peak preprocessing paired with rapid on-demand online execution. Online communication remains 14.87~MB (226.9~B/item), with Stage~5 accounting for 61.6\% (9.16~MB), Stage~7 for 21.4\% (3.19~MB), and the polynomial consistency proofs across Stages~6 and~8 for 2.7\% (397.3~KB). Across experiments, online runtimes reflect two scopes: Table~\ref{tab:cost}'s 1.97~s comes from a cold run immediately after full preprocessing in the same process (reflecting first-touch memory and cache/TLB warming over 2.8~GiB tables), whereas Table~\ref{tab:sota_compare}'s 1.09~s (IQR 0.14~s, range 0.90--1.28~s) is the 10-trial median of the isolated warm online phase, matching McPSI's online setup (Fig.~\ref{fig:invariance}(b)'s 0.95~s and Section~6.5's 1.06--1.09~s runs fall within the same 0.90--1.28~s range).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.79\textwidth]{figures/fig1_sota_comparison.pdf}
+  \caption{Comparison at $n=2^{16}$ (8 threads per party): (a) bidirectional online communication, and (b) 10-trial median online wall-clock time (error bars show IQR) across LAN, WAN-100M, and WAN-50M.}\label{fig:sota}
+  \Description{Two-panel bar chart comparing online communication and 10-trial median LAN/WAN-100M/WAN-50M online latency with IQR error bars at n=65536 across VOLE-PSI, ScalePSI, McPSI, and SH-DOPRF.}
+\end{figure*}
+
+\subsection{Comparison with State-of-the-Art Protocols}
+
+Tables~\ref{tab:sota_compare} and~\ref{tab:scaling_sota} together with Figs.~\ref{fig:sota} and~\ref{fig:scaling} compare \ScalePSI against prior protocols across networks and set sizes.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Multi-scale comparison of \ScalePSI and McPSI~\cite{yang} (PETS'25) across $n\in\{2^{10},\ldots,2^{16}\}$ (offline LAN time, peak RSS in GiB of the larger party, decimal MB online communication, and WAN-100M online runtime).}\label{tab:scaling_sota}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{McPSI (Leaks $|X\cap Y|$)} & \multicolumn{4}{c}{\textbf{\ScalePSI (Hides $|X\cap Y|$)}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+$n$ & Off.(s) & RSS & On.MB & WAN(s) & Off.(s) & RSS & On.MB & WAN(s)\\
+\midrule
+$2^{10}$ & 19.0 & 2.89~G & 0.56 & 1.17 & \textbf{2.4} & \textbf{0.07~G} & \textbf{0.24} & \textbf{0.93}\\
+$2^{12}$ & 70.0 & 2.86~G & 2.23 & 1.42 & \textbf{9.0} & \textbf{0.18~G} & \textbf{0.93} & \textbf{1.04}\\
+$2^{14}$ & 222.6 & 3.28~G & 8.91 & 2.54 & \textbf{37.0} & \textbf{0.71~G} & \textbf{3.73} & \textbf{1.38}\\
+$2^{16}$ & OOM & $>$4.9~G & 35.65 & 6.85 & \textbf{137.1} & \textbf{2.81~G} & \textbf{14.87} & \textbf{3.09}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Comparison with Malicious Circuit-PSI (McPSI and SH-DOPRF)}
+At $n=2^{16}$, \ScalePSI reduces bidirectional online communication by \textbf{58.3\%} relative to McPSI (14.87 vs.\ 35.65~MB measured bidirectionally; the slight difference from $2\times 17.98=35.96$~MB in~\cite[Table~2]{yang} reflects McPSI's measured implementation framing) and by \textbf{88.5\%} relative to the published SH-DOPRF result~\cite[Table~1]{sh} (129.0~MB online, 4.07~GB offline). Across 10 independent trials at $n=2^{16}$ (Table~\ref{tab:sota_compare}), \ScalePSI runs \textbf{$2.87\times$ faster} than McPSI on LAN (1.09 vs.\ 3.14~s), \textbf{$2.22\times$ faster} on WAN-100M (3.09 vs.\ 6.85~s), and \textbf{$2.25\times$ faster} on WAN-50M (5.18 vs.\ 11.65~s), with non-overlapping sample ranges across all three networks.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.80\textwidth]{figures/fig2_scaling.pdf}
+  \caption{Scaling across $n\in\{2^{10},2^{12},2^{14},2^{16}\}$: (a) online communication, (b) WAN-100M online runtime, and (c) full dealer-free offline LAN runtime.}\label{fig:scaling}
+  \Description{Three-panel scaling plots from n=1024 to 65536 comparing ScalePSI, McPSI, VOLE-PSI, and MASCOT on online communication, WAN-100M latency, and full offline LAN runtime.}
+\end{figure*}
+
+Across $n\in\{2^{10},2^{12},2^{14}\}$, \ScalePSI's dealer-free preprocessing is \textbf{$6.0\times$--$7.9\times$ faster} than McPSI (Table~\ref{tab:scaling_sota}). Peak resident memory in Table~\ref{tab:scaling_sota} explains why McPSI exceeded our 9.7~GiB container memory limit at $n=2^{16}$: McPSI carries a 2.86--2.89~GiB per-party floor already at $n=2^{10}$--$2^{12}$ (rising to 3.28~GiB at $2^{14}$), whereas \ScalePSI scales linearly from 0.07~GiB at $2^{10}$ to 2.81/2.58~GiB at $2^{16}$. Relative to SH-DOPRF, \ScalePSI's standalone offline schedule is $12.2\%$ larger (4.57 vs.\ 4.07~GB; 3.81~GB when batched).
+
+\paragraph{Comparison with Generic Malicious 2PC and Semi-Honest Circuit-PSI}
+As an arithmetic generic malicious 2PC reference, MP-SPDZ MASCOT with oblivious radix sort (32-bit keys) consumes 21.47~MB online across 3,143 rounds (0.63~s LAN, 69.69~s WAN-100M, 134.53~s WAN-50M) and 20.95~GB offline at $n=128$, growing to 667.34~GB, 1.13M rounds, and 1,889~s on LAN at $n=1{,}024$ (Boolean authenticated garbling~\cite{wrk} lowers rounds yet still scales in $O(n\log^2 n)$ comparison gates). Against semi-honest, unauthenticated VOLE-PSI (Table~\ref{tab:sota_compare}), VOLE-PSI runs end-to-end with zero preprocessing (1.37~s LAN, 2.85~s WAN-100M, 4.19~s WAN-50M; 8.66~MB total), whereas \ScalePSI incurs a single-session offline phase (137.1~s LAN, 609.0~s WAN-100M, 1,077.4~s WAN-50M; 4.57~GB standalone, 3.81~GB batched) to deliver malicious security, SPDZ authentication, and row alignment; once preprocessing completes, \ScalePSI's isolated online latency (1.09--5.18~s) matches VOLE-PSI's end-to-end latency regime (within $0.80\times$--$1.24\times$), while total end-to-end time is two orders of magnitude higher.
+
+\paragraph{Parametric Scaling Beyond $n=2^{16}$}
+Keeping the average bucket load fixed at $n/K=64$ ($K=\Theta(n)$), preserving a bucket-overflow bound below $2^{-40.5}$ requires $D$ to grow only logarithmically with $K$: exact binomial tail evaluation gives $D=229$ at $n=2^{16}$, $D=232$ at $n=2^{18}$ ($K=4{,}096$), and $D=234$ at $n=2^{20}$ ($K=16{,}384$). Consequently, the shared-coefficient evaluation requires $O(N+KD)$ online communication and $O(ND)$ preprocessed mixed products, both scaling nearly linearly across this range (while Bene\v{s} routing adds $O(N\log N)$ work). These extrapolations cover evaluation cost and bucket overflow; Theorem~\ref{thm:main} establishes concrete security for the parameter profile in Table~\ref{tab:params}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig3_ablations.pdf}
+  \caption{Component-level ablation at $n=2^{16}$ (8 threads per party): (a) shared bucket masks and compact polynomial checks, (b) additive-FFT Lagrange evaluation and parallel WAN-50M scheduling, (c) bit-line GGM tree communication--computation tradeoff, and (d) load-failure security margin ($D\in\{229,\ldots,273\}$) versus online cost.}\label{fig:ablations}
+  \Description{Four-panel ablation figure quantifying wire compression, Lagrange subproduct tree and parallel round speedups, bit-line GGM tree Pareto frontier, and statistical security vs online cost.}
+\end{figure*}
+
+\subsection{Ablation Study}\label{sec:ablations}
+
+Table~\ref{tab:ablations} and Fig.~\ref{fig:ablations} isolate the effect of each design choice at $n=2^{16}$.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Quantitative impact of core design choices at $n=2^{16}$ (8 threads per party).}\label{tab:ablations}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Mechanism & Reference Variant & \ScalePSI & Impact\\
+\midrule
+Shared bucket masks & Per-slot $ND$ (242.0~MB) & Shared $KD$ (3.75~MB) & \textbf{64.5$\times$} coeff.\\
+Polynomial checks & Trace ZK$^\star$ (242.0~MB) & 3 checks (397~KB) & \textbf{609$\times$} proof\\
+Parallel schedule & Serial 68 rds (8.64~s) & Parallel 40 rds (5.18~s) & \textbf{-40.0\%} WAN\\
+Lagrange \& $L(T)$ & Direct $O(n^2)$ (5.50~s) & FFT+BLS (0.27~s) & \textbf{20.6$\times$} speed\\
+Bit-line GGM trees & Dense (4.19~MB) & 13 trees (399~KB) & \textbf{-90.5\%} wire\\
+Load-failure margin & $D{=}229$ (40.5b load) & $D{=}273$ (83.9b load) & \textbf{+4.8\%} online\\
+\bottomrule
+\end{tabular*}
+\vspace{1pt}
+{\scriptsize $^\star$Analytical communication baseline for gate-by-gate VOLE-ZK~\cite{qs} over $ND=15.12\text{M}$ multiplications (16~B/gate).}
+\end{table}
+
+\paragraph{Communication and Proof Compression}
+Sharing Bob's masked polynomial coefficients across all 64--65 queries in each bucket compresses coefficient traffic from 242.0~MB ($ND$) to 3.75~MB ($KD$, $64.5\times$) and reduces total online traffic by $17.0\times$ (253.1 to 14.87~MB), while local $ND$ evaluation takes 23.6~ms compared to 21.9~ms with per-slot masks (Fig.~\ref{fig:ablations}(a)). Verifying input and return consistency through three degree-34 polynomial checks consumes 397.3~KB of payload (1,632~B in final responses), an analytical $609\times$ communication reduction relative to gate-by-gate VOLE-ZK~\cite{qs} over all $15.12\text{M}$ evaluation multiplications (242.0~MB).
+
+\paragraph{Online Latency Optimizations}
+Fig.~\ref{fig:ablations}(b) isolates both online latency optimizations. For evaluating $L(T)$ and Lagrange weights at $n=2^{16}$, progressing from direct $O(n^2)$ evaluation (5.50~s) to dual subproduct trees (0.56~s), a single shared tree (0.37~s), and our Cantor additive FFT with Bostan--Lecerf--Schost transposed evaluation~\cite{cantor,gaomateer,bls} (0.27~s) delivers a \textbf{$20.6\times$ speedup}; paired with asynchronous Stage~4--5 tree precomputation (executed strictly inside the timed Stage~4--5 window, overlapping with Stage~4 network round trips) and in-place zero-test residue buffers, this cuts end-to-end online LAN latency from 4.35~s to 1.09~s. Executing independent directional exchanges in 40 dependency-preserving parallel rounds reduces WAN-50M latency by 40.0\% relative to the 68-round serialized schedule (8.64 to 5.18~s).
+
+\paragraph{Preprocessing Parameters}
+For a 262,144-row bit-correlation block (Fig.~\ref{fig:ablations}(c)), 13 punctured GGM trees cut wire traffic by 90.5\% over dense bit OT (4,194 to 399~KB) while running $7.1\times$ faster than 10 deeper trees (7.9 vs.\ 56.2~ms). Across 262,145 field lines, window caps of 50k, 131,072, and 262,144 rows (6, 3, and 2 blocks) take 4.07, 4.00, and 3.98~MB in 185.2, 206.1, and 236.5~ms, validating the 131,072 cap. Varying $D\in\{229,248,266,273\}$ at $K=1{,}024$ (Fig.~\ref{fig:ablations}(d)) lowers $2\delta_{\rm load}$ from $2^{-40.5}$ to $2^{-83.9}$ at $+4.8\%$ online traffic (14.87 to 15.59~MB; WAN-100M runtimes 2.99--3.78~s). For $D\ge 251$, bucket overflow falls below the $7.986\cdot 10^{-19}$ non-load bound in Table~\ref{tab:loss}, yielding $\approx 60.1$-bit overall statistical security at $D\in\{266,273\}$. Setting $K=2{,}048$ ($D=138$, overflow $2^{-39.4}$) cuts Alice's online memory by 20.7\% (1,694 to 1,343~MiB) at $+5.5\%$ online traffic.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/fig4_invariance_threads.pdf}
+  \caption{(a) Cardinality-independent online traffic across $|X\cap Y|\in\{0,\ldots,65{,}536\}$ at $n=2^{16}$: online bytes (14.87~MB) and rounds (40) are constant, while LAN runtime ranges from 0.89 to 1.14~s across the seven tested intersection sizes. (b) Multi-thread scaling (1--8 threads) and online stage breakdown.}\label{fig:invariance}
+  \Description{Two-panel figure showing flat online bytes and latency across intersection sizes from 0 to 65536, and thread scaling from 1 to 8 threads broken down by online stage.}
+\end{figure*}
+
+\subsection{Cardinality Privacy and Functional Validation}
+
+\paragraph{Communication Across Intersection Sizes and Threads}
+Fig.~\ref{fig:invariance}(a) sweeps $|X\cap Y|\in\{0,\allowbreak 1,\allowbreak 99,\allowbreak 100,\allowbreak 1024,\allowbreak 32768,\allowbreak 65536\}$ at $n=2^{16}$. Across all seven tested intersection sizes, online communication (14,867,800~B) and round count (40) remain identical, while measured LAN runtimes range from 0.89 to 1.14~s with zero monotonic trend. Fig.~\ref{fig:invariance}(b) shows scaling from 1 to 8 threads on LAN, reducing online runtime from 1.89~s to 0.95~s ($1.99\times$).
+
+\paragraph{Downstream Authenticated SPDZ Circuits and Integer Semantics}
+Over $\F_{2^{128}}$, both downstream circuits compute exact unsigned integer arithmetic on $[f_i^*]\in\{0,1\}$~\eqref{eq:out} via Boolean SPDZ Beaver AND gates under $\omega_\A+\omega_\B$ (generable inside Stage~2--3's dual-group output blocks prior to $\mathsf{Cut}_{\rm refresh}$ at $34$~B/triple, preserving Lemma~\ref{lem:cut}):
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Threshold} $\ind\{\sum_{i<n} f_i^*\ge \tau\}$: a 3:2 carry-save adder tree, 17-bit ripple-carry adder, and 17-bit comparator open only 1 decision bit (186 rounds, $65{,}552$ triples, $\approx 2.23$~MB / $<0.05\%$ offline). At $\tau=100$, it outputs 0 for $|X\cap Y|=99$ and 1 for 100 in \textbf{72--103~ms} LAN (\textbf{3.79~s} WAN-100M; \textbf{45.3~KB} online), giving \textbf{1.06--1.09~s} LAN and \textbf{6.70--6.71~s} WAN-100M Join+Threshold online time.
+  \item \textbf{Weighted sum} $\sum_{i<n} w_i f_i^*$: multiplies 8-bit weights $w_i\in[0,255]$ by $[f_i^*]$ and sums all $8n$ partial bits via carry-save addition into a 25-bit unsigned integer (24 bits suffice for $65{,}536\cdot 255<2^{24}$, plus 1 alignment bit; $1.05\times 10^6$ triples, $\approx 35.6$~MB / $<0.8\%$ offline; verified at 16,192 for $|X\cap Y|=128$) in \textbf{221~ms} LAN (\textbf{3.54~s} WAN-100M; \textbf{600.9~KB} online), giving \textbf{1.08~s} LAN and \textbf{6.34~s} WAN-100M end-to-end online time.
+\end{itemize}
+
+\paragraph{Active Deviation Testing and Scope Boundaries}
+All eleven active deviations spanning Stages~1--8—including MAC-valid forged Stage~3 powers ($p'_{0,D-1}\ne r_0^D$, caught by the quadratic power-chain check), audits, GGM checks, degree-34 proofs, zero-test MACs, and refresh seeds—aborted before output release. Four scope boundaries apply: (i)~single-session non-reusable preprocessing; (ii)~Alice-side payloads; (iii)~low-127-bit keys excluding $0,1$; and (iv)~Theorem~\ref{thm:main}'s Table~\ref{tab:params} profile with $\approx 60.1$-bit non-load statistical ceiling in $\F_{2^{128}}$.

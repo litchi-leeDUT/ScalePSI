@@ -1658,9 +1658,13 @@ inline OfflineState run_offline_full(
                         GF128 A_ij = raw_A_col[idx] ^ GF128::mul(vj, tail_a_A[g * D + j]);
                         st.mixed_v[idx] ^= GF128::mul(vj, tail_S_A[g * D + j]); // now Sp!
                         GF128 R_ij = st.p_val_A[idx]; // temporarily stored R
-                        st.p_val_A[idx] = p_cur;      // now holds true power r_i^{j+1}!
-                        reps_A[idx] = p_cur ^ R_ij;   // representative offset p ^ R
-                        if (j > 0) corr_A[slot * (D - 1) + (j - 1)] = A_ij ^ p_cur;
+                        GF128 p_bind = p_cur;
+                        if (fault == FaultKind::PowerChain && slot == 0 && j + 1 == D && D >= 2) {
+                            p_bind.lo ^= 1ULL; // MAC-valid forged high-degree power p'_{0,D-1} != r_0^D
+                        }
+                        st.p_val_A[idx] = p_bind;     // holds power r_i^{j+1} (or forged power under fault test)
+                        reps_A[idx] = p_bind ^ R_ij;  // representative offset p ^ R
+                        if (j > 0) corr_A[slot * (D - 1) + (j - 1)] = A_ij ^ p_bind;
                         p_cur = GF128::mul(p_cur, a0);
                     }
                 }
@@ -1844,6 +1848,116 @@ inline OfflineState run_offline_full(
         reps_A.clear(); reps_A.shrink_to_fit();
         corr_A.clear(); corr_A.shrink_to_fit();
         guardA_A.clear(); guardA_A.shrink_to_fit();
+
+        // --- Degree-2 VOLE-ZK Quadratic Check on Root Inverses (r_i * r_i^{-1} = 1)
+        //     and Successive Powers (p_{i,j} * r_i = p_{i,j+1} for all i < N, 0 <= j < D-1) ---
+        // Prevents malicious Alice from forging high-degree powers p'_{ij} != r_i^j while
+        // keeping zero-knowledge via a fresh authenticated mask line (u*, m*) with K* = m* + k_B * u*.
+        {
+            // 1. Bind Alice's root inverses r_i^{-1} (N authenticated lines) + 1 fresh ZK mask line
+            std::vector<HLine> invH; std::vector<GF128> invV;
+            gen_field_pool('A', false, N + 1, invH, invV, false);
+            std::vector<GF128> inv_r_A;
+            std::vector<GF128> d_inv(N);
+            if (is_A) {
+                inv_r_A = GF128::batch_inv(st.roots_A);
+                for (size_t i = 0; i < N; ++i) d_inv[i] = invH[i].a ^ inv_r_A[i];
+                ch.send_vec(d_inv);
+            } else {
+                d_inv = ch.recv_vec<GF128>(N);
+                for (size_t i = 0; i < N; ++i) invV[i] ^= GF128::mul(st.k_self, d_inv[i]);
+            }
+
+            // 2. Verifier (Bob) samples fresh folding challenge chi (after all power & inverse bindings!)
+            GF128 chi{};
+            if (!is_A) {
+                chi = random_gf128();
+                ch.send_record(reinterpret_cast<const uint8_t*>(&chi), 16);
+            } else {
+                ch.recv_record(reinterpret_cast<uint8_t*>(&chi), 16);
+            }
+            // Precompute per-degree powers chi_deg[j] = chi^j (j=0..D-1) and per-slot weights chi_slot[i] = chi^{i*D}
+            std::vector<GF128> chi_deg(D), chi_slot(N);
+            chi_deg[0] = GF128::one();
+            for (size_t j = 1; j < D; ++j) chi_deg[j] = GF128::mul(chi_deg[j - 1], chi);
+            GF128 chi_D = GF128::mul(chi_deg[D - 1], chi);
+            chi_slot[0] = GF128::one();
+            for (size_t i = 1; i < N; ++i) chi_slot[i] = GF128::mul(chi_slot[i - 1], chi_D);
+
+            // 3. Evaluate all ND degree-2 constraints in parallel across slots:
+            //    For each slot i:
+            //      (a) r_i * r_i^{-1} + 1 = 0  (weight chi_slot[i] * chi_deg[0])
+            //      (b) p_{i,j-1} * r_i + p_{i,j} = 0  (j = 1..D-1, weight chi_slot[i] * chi_deg[j])
+            if (is_A) {
+                GF128 A0_sum = GF128::zero(), A1_sum = GF128::zero();
+                #pragma omp parallel
+                {
+                    GF128 loc0 = GF128::zero(), loc1 = GF128::zero();
+                    #pragma omp for schedule(static)
+                    for (size_t i = 0; i < N; ++i) {
+                        size_t base = i * D;
+                        GF128 r0 = st.p_val_A[base];
+                        GF128 m0 = st.p_tag_A[base];
+                        GF128 ri = inv_r_A[i];
+                        GF128 mi = invH[i].m;
+                        GF128 s0 = GF128::mul(m0, mi);
+                        GF128 s1 = GF128::mul(r0, mi) ^ GF128::mul(ri, m0);
+                        for (size_t j = 1; j < D; ++j) {
+                            GF128 w = chi_deg[j];
+                            GF128 pj = st.p_val_A[base + j - 1];
+                            GF128 mj = st.p_tag_A[base + j - 1];
+                            GF128 m_next = st.p_tag_A[base + j];
+                            GF128 c0 = GF128::mul(mj, m0);
+                            GF128 c1 = GF128::mul(pj, m0) ^ GF128::mul(r0, mj) ^ m_next;
+                            s0 ^= GF128::mul(w, c0);
+                            s1 ^= GF128::mul(w, c1);
+                        }
+                        GF128 ws = chi_slot[i];
+                        loc0 ^= GF128::mul(ws, s0);
+                        loc1 ^= GF128::mul(ws, s1);
+                    }
+                    #pragma omp critical
+                    {
+                        A0_sum ^= loc0;
+                        A1_sum ^= loc1;
+                    }
+                }
+                // Zero-knowledge blinding using fresh authenticated mask line invH[N] = (u*, m*)
+                GF128 resp[2] = {A0_sum ^ invH[N].m, A1_sum ^ invH[N].a};
+                ch.send_record(reinterpret_cast<const uint8_t*>(resp), 32);
+            } else {
+                GF128 B_sum = GF128::zero();
+                GF128 kB = st.k_self;
+                GF128 kB2 = GF128::mul(kB, kB);
+                #pragma omp parallel
+                {
+                    GF128 locB = GF128::zero();
+                    #pragma omp for schedule(static)
+                    for (size_t i = 0; i < N; ++i) {
+                        size_t base = i * D;
+                        GF128 K0 = st.K_p_B[base];
+                        GF128 sb = GF128::mul(K0, invV[i]) ^ kB2;
+                        for (size_t j = 1; j < D; ++j) {
+                            GF128 cb = GF128::mul(st.K_p_B[base + j - 1], K0)
+                                     ^ GF128::mul(kB, st.K_p_B[base + j]);
+                            sb ^= GF128::mul(chi_deg[j], cb);
+                        }
+                        locB ^= GF128::mul(chi_slot[i], sb);
+                    }
+                    #pragma omp critical
+                    {
+                        B_sum ^= locB;
+                    }
+                }
+                GF128 resp[2]{};
+                ch.recv_record(reinterpret_cast<uint8_t*>(resp), 32);
+                GF128 lhs = B_sum ^ invV[N];
+                GF128 rhs = resp[0] ^ GF128::mul(kB, resp[1]);
+                if (lhs != rhs) {
+                    throw std::runtime_error("Stage 3 quadratic power-chain / root-inverse check failed");
+                }
+            }
+        }
 
         // Bind S' (on Alice) and T' (on Bob) into authenticated SPDZ shares using authenticated field blocks
         // so that st.mixed_t_A ^ st.mixed_t_B == (k_A ^ k_B) * (p * B) holds EXACTLY!
