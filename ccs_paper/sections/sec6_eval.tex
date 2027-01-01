@@ -122,7 +122,7 @@ Keeping the average bucket load fixed at $n/K=64$ ($K=\Theta(n)$), preserving a 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.76\textwidth]{figures/fig3_ablations.pdf}
+  \includegraphics[width=0.73\textwidth]{figures/fig3_ablations.pdf}
   \caption{Component-level ablation at $n=2^{16}$ (8 threads per party): (a) shared bucket masks and compact polynomial checks, (b) additive-FFT Lagrange evaluation and parallel WAN-50M scheduling, (c) bit-line GGM tree communication--computation tradeoff, and (d) load-failure security margin ($D\in\{229,\ldots,273\}$) versus online cost.}\label{fig:ablations}
   \Description{Four-panel ablation figure quantifying wire compression, Lagrange subproduct tree and parallel round speedups, bit-line GGM tree Pareto frontier, and statistical security vs online cost.}
 \end{figure*}
