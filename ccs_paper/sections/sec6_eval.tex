@@ -122,7 +122,7 @@ Keeping the average bucket load fixed at $n/K=64$ ($K=\Theta(n)$), preserving a 
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.73\textwidth]{figures/fig3_ablations.pdf}
+  \includegraphics[width=0.70\textwidth]{figures/fig3_ablations.pdf}
   \caption{Component-level ablation at $n=2^{16}$ (8 threads per party): (a) shared bucket masks and compact polynomial checks, (b) additive-FFT Lagrange evaluation and parallel WAN-50M scheduling, (c) bit-line GGM tree communication--computation tradeoff, and (d) load-failure security margin ($D\in\{229,\ldots,273\}$) versus online cost.}\label{fig:ablations}
   \Description{Four-panel ablation figure quantifying wire compression, Lagrange subproduct tree and parallel round speedups, bit-line GGM tree Pareto frontier, and statistical security vs online cost.}
 \end{figure*}
@@ -162,7 +162,7 @@ For a 262,144-row bit-correlation block (Fig.~\ref{fig:ablations}(c)), 13 punctu
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{figures/fig4_invariance_threads.pdf}
+  \includegraphics[width=0.74\textwidth]{figures/fig4_invariance_threads.pdf}
   \caption{(a) Cardinality-independent online traffic across $|X\cap Y|\in\{0,\ldots,65{,}536\}$ at $n=2^{16}$: online bytes (14.87~MB) and rounds (40) are constant, while LAN runtime ranges from 0.89 to 1.14~s across the seven tested intersection sizes. (b) Multi-thread scaling (1--8 threads) and online stage breakdown.}\label{fig:invariance}
   \Description{Two-panel figure showing flat online bytes and latency across intersection sizes from 0 to 65536, and thread scaling from 1 to 8 threads broken down by online stage.}
 \end{figure*}
