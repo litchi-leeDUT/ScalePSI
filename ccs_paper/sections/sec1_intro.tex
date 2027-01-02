@@ -13,7 +13,7 @@ We present \ScalePSI, to our knowledge the first dedicated two-party maliciously
     0   & \text{otherwise},
   \end{cases}
 \end{equation}
-under an additively shared SPDZ message authentication code (MAC) key $\omega_\A+\omega_\B$. Returning to our two medical centers, every patient row maps to one authenticated output row, keeping match positions and the exact overlap count hidden until the downstream SPDZ circuit explicitly opens only the agreed threshold bit $\ind\{\sum_i f_i^*\ge 100\}$ (or another row-aligned aggregate such as a weighted sum).
+under an additively shared SPDZ message authentication code (MAC) key $\omega_\A+\omega_\B$. Returning to our two medical centers, every patient row maps to one authenticated output row, keeping match positions and the exact overlap count hidden until the downstream SPDZ circuit explicitly opens only the agreed threshold bit $\ind\{\sum_i f_i^*\ge 100\}$. Alice can also weight each row using her own data. The join does not return attributes held by Bob, such as treatment outcomes recorded only at the second hospital.
 
 \subsection{Technical Overview}\label{sec:overview}
 
@@ -34,7 +34,7 @@ Generating the preprocessed correlations for these stages in a dealer-free setti
 \begin{itemize}[leftmargin=*,nosep]
   \item \textbf{Cardinality-Hiding Circuit-PSI.} \ScalePSI is, to our knowledge, the first dedicated two-party maliciously secure Circuit-PSI protocol hiding $|X\cap Y|$ while outputting SPDZ-authenticated shares in Alice's input order with dealer-free preprocessing.
   \item \textbf{Surviving-Mass Proof and Mechanization.} We prove single-session static malicious security with abort under DDH in the PROM (concrete statistical error bound below $6.403\cdot 10^{-13}$), with the core algebraic, surviving-mass, and compositional theorems mechanized in Lean~4.
-  \item \textbf{Implementation and Evaluation.} At $n=2^{16}$, \ScalePSI sends 14.87~MB online ($58.3\%$ less than McPSI~\cite{yang} (PETS'25) and $88.5\%$ less than published SH-DOPRF~\cite{sh} (ACM~CCS'26) figures) and runs $2.22\times$--$2.87\times$ faster online than McPSI across LAN and WAN (1.09~s median isolated online on LAN; 139.0~s baseline end-to-end join, or 139.1~s with a downstream threshold circuit, including 137.1~s single-session preprocessing and 2.81~GiB peak memory). Its dealer-free preprocessing runs $6.0\times$--$7.9\times$ faster than McPSI on LAN across $n\in\{2^{10},2^{12},2^{14}\}$, and characteristic-2 additive fast Fourier transforms (FFTs) with transposed multipoint evaluation~\cite{cantor,gaomateer,bls} accelerate local online polynomial evaluation by $20.6\times$. Source code, benchmarks, and Lean~4 proofs are available at \url{https://github.com/litchi-leeDUT/ScalePSI}.
+  \item \textbf{Implementation and Evaluation.} At $n=2^{16}$, \ScalePSI sends 14.87~MB online; across LAN and two WAN links (100 and 50~Mbps), isolated joins run $2.22\times$--$2.87\times$ faster than McPSI, while a full LAN join takes 154.5~s (including 151.1~s of single-session preprocessing). Characteristic-2 additive fast Fourier transforms (FFTs) with transposed multipoint evaluation~\cite{cantor,gaomateer,bls} accelerate local polynomial evaluation by $20.6\times$.
 \end{itemize}
 
 \paragraph{Related Work}
