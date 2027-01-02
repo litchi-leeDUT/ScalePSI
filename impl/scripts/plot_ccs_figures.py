@@ -85,6 +85,7 @@ def load_all():
         "e8":   json.loads((RES / "exp8_stats_10trials.json").read_text()),
         "e9":   json.loads((RES / "exp9_mcpsi_rss.json").read_text()),
         "e10":  json.loads((RES / "exp10_volepsi_tcp.json").read_text()),
+        "e12":  json.loads((RES / "exp12_unified_powercheck_lan.json").read_text()),
         "abl":  json.loads((RES / "ablation_suite.json").read_text()),
     }
 
@@ -258,7 +259,8 @@ def plot_fig2(D):
     ours_wan_s = [ours_w100_65 if n == 65536 else wan_med[n] for n in ns]
     mc_wan_s   = [mc_w100_65 if n == 65536 else mc_on[("WAN_100M", n)]["median_online_ms"]/1000.0 for n in ns]
 
-    ours_off_s = [max(full_map[n]["alice"]["offline_ms"], full_map[n]["bob"]["offline_ms"])/1000.0 for n in ns]
+    e12 = D["e12"]["scaling_none"]
+    ours_off_s = [e12[str(n)]["offline_s_max"] for n in ns]
     mc_off_ns  = [1024, 4096, 16384]
     mc_off_xs  = [10, 12, 14]
     mc_off_s   = [(mc_full[n]["setup_ms"] + mc_full[n]["offline_ms"])/1000.0 for n in mc_off_ns]
@@ -327,10 +329,10 @@ def plot_fig2(D):
     ax3.set_xlim(5.3, 16.75)
     ax3.set_ylim(1.0, 6200)
     ax3.set_xlabel("Input Set Size $n$")
-    ax3.set_ylabel("Baseline Offline LAN Time (s)")
+    ax3.set_ylabel("Offline LAN Time (s)")
     ax3.set_title("(c) Dealer-Free Offline Scaling")
     style_axes(ax3, ygrid=True)
-    ax3.annotate("6.0–7.9× faster", xy=(14, ours_off_s[2]), xytext=(10.6, 2.1),
+    ax3.annotate("6.3–8.6× faster", xy=(14, ours_off_s[2]), xytext=(10.5, 2.1),
                  fontsize=6.7, fontweight="bold", color=C_OURS, bbox=badge_kw(),
                  arrowprops=dict(arrowstyle="-|>", color=C_OURS, lw=0.85, shrinkB=4))
 

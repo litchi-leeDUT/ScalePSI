@@ -1,0 +1,40 @@
+\section{Open Science}\label{app:open}
+
+\paragraph{Access}
+The project repository is available at \url{https://github.com/litchi-leeDUT/ScalePSI}. The following files distinguish the measurements used in the main comparison from the earlier scaling series.
+
+\paragraph{Implementation and measurements}
+The \texttt{impl} directory contains the C++20 source, build instructions and benchmark scripts. The scripts in \texttt{impl/scripts} specify the network profiles, input sizes and trial settings. The plots use \texttt{plot\_ccs\_figures.py}. The clinical example illustrates a decision rule. The tests use controlled overlap counts and require no patient records.
+
+\paragraph{Reading the results}
+The following files are in \texttt{impl/results}. Times in the logs are in milliseconds. We divide byte counts by $10^6$ for MB and $10^9$ for GB. Each message counts once, at its sender.
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \texttt{exp11\_offline\_wan\_powercheck.json} includes the LAN run in Table~\ref{tab:cost} and both WAN runs (Table~\ref{tab:session}), each with eight threads per party, $65{,}536$ keys, 128 matches, \texttt{--downstream none}, and the Stage~3 power-chain check enabled.
+\item \texttt{exp12\_unified\_powercheck\_lan.json} provides the unified LAN scaling series in Table~\ref{tab:scaling_sota} and Fig.~\ref{fig:scaling}(c) ($n\in\{2^{10},2^{12},2^{14},2^{16}\}$, Stage~3 power-chain check enabled, \texttt{--downstream none}), a paired $n=2^{16}$ \texttt{--downstream threshold} run for exact byte reconciliation, and \texttt{/proc/vmstat} telemetry.
+\item \texttt{exp8\_stats\_10trials.json} and \texttt{exp10\_volepsi\_tcp.json} supply the isolated online trials in Table~\ref{tab:sota_compare} (10-trial medians using the slower of the two parties). The SH-DOPRF figures and McPSI offline bytes at $2^{16}$ come from~\cite[Table~1]{sh}.
+\item The \texttt{exp2}, \texttt{exp3} and \texttt{exp9} records cover earlier scaling, baselines and peak memory; \texttt{exp4}--\texttt{exp7} and \nolinkurl{ablation_suite.json} cover downstream tasks, parameter sweeps, threads, deviations and component ablations.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Single-session times in seconds with the Stage~3 check enabled (\texttt{exp11}, slower party's clock, no downstream circuit). Totals use unrounded measurements.}\label{tab:session}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Network & Preprocessing & Online join & Total\\
+\midrule
+LAN & 151.12 & 3.36 & 154.47\\
+WAN-100M & 608.95 & 7.18 & 616.13\\
+WAN-50M & 1,077.41 & 9.43 & 1,086.84\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Continuous vs.\ isolated online latency}
+Table~\ref{tab:session} reports continuous back-to-back runs on a mobile i7-12700H host. In \texttt{exp12\_unified\_powercheck\_lan.json}, \texttt{/proc/vmstat} confirms zero swap activity (\texttt{pswpin}=\texttt{pswpout}=0 across all runs), ruling out memory paging; instead, back-to-back 16-thread AVX2/AES-NI offline runs past the processor's short turbo window slow subsequent CPU-bound work (Alice's \texttt{eval\_nd} rises from 60.6~ms in an immediate isolated online check to 1,520--2,052~ms directly after 145--161~s of sustained offline load, yielding 3.36--4.84~s continuous LAN joins vs.\ the 1.09~s isolated median in Table~\ref{tab:sota_compare}). Earlier \texttt{exp1a\_full\_e2e\_65536.json} (excluding the Stage~3 check, with \texttt{--downstream threshold}) took 137.05~s offline, 1.97~s online, and 118.7~ms threshold.
+
+\paragraph{Exact offline traffic reconciliation}
+Comparing \texttt{exp12} (\texttt{--downstream none}: 3,808,164,075~B) against paired \texttt{exp12} (\texttt{--downstream threshold}, generating $n+256=65{,}792$ output-domain Boolean triples inside Stage~3: 3,814,562,539~B) isolates the downstream triple volume at exactly $+6{,}398{,}464$~B ($+6.40$~MB). Comparing \texttt{exp12} threshold against \texttt{exp1a} threshold (3,812,505,354~B, check disabled) isolates the exact cost of the Stage~3 quadratic power-chain check at $+2{,}057{,}185$~B ($+2.06$~MB: $66{,}049$ inverse lines, 1.06~MB offsets, and 48~B challenge/response). This resolves the $-4.34$~MB difference between \texttt{exp1a} (3,812.51~MB) and \texttt{exp11} (3,808.16~MB): $+2.06\text{ MB}-6.40\text{ MB}=-4.34\text{ MB}$. Relative to the 4,569.22~MB unbatched proof schedule (\nolinkurl{code/message_sizes.csv}), the 760.13~MB payload difference (plus 0.92~MB from 84,000$\to$7,405 frame headers) stems from two memory-saving prototype choices in \texttt{impl/src/offline.hpp}: (i)~deferring bulk Stage~2 field-line pools into streamed 262K-row Stage~3 chunks (shifting 1.57~GB from Stage~2 to Stage~3), and (ii)~evaluating auxiliary bit products directly from Stage~1 registered COTs in place of the 31-point $\F_{256}$ auxiliary-bank blinding path analyzed in Appendix~\ref{app:prod}. Online Stages~4--8 remain faithful to the specification (14,867,800~B vs.\ 14,867,980~B, differing only by 15 omitted 12~B frame headers).
+
+\paragraph{Proof and implementation scope}
+The \texttt{lean} directory contains the Lean~4 development. The \texttt{code} directory contains the message schedule and executable checks. Appendix~\ref{app:formal} identifies which arguments are mechanized. Theorem~\ref{thm:main} concerns the abstract unbatched protocol (4,569.22~MB schedule); the C++20 prototype implements the concrete instantiations in Section~\ref{sec:setup} and the two Stage~2--3 offline simplifications documented above. The downstream tests use separately provisioned material and do not establish a composition theorem for an external engine.

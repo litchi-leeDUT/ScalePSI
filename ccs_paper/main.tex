@@ -76,11 +76,11 @@
 \renewcommand{\shortauthors}{Z. Li et al.}
 
 \begin{abstract}
-Two organizations often need to compute on the records they share—such as checking whether their overlap reaches a clinical threshold $\tau$—while keeping both the matching records and the exact overlap count $|X\cap Y|$ secret. Existing dedicated two-party maliciously secure circuit private set intersection (Circuit-PSI) protocols, including McPSI (PETS'25) and SH-DOPRF (ACM~CCS'26), decide membership by comparing shuffled pseudorandom tags in the clear, which exposes $|X\cap Y|$ even when the agreed downstream output is a single threshold bit $\ind\{|X\cap Y|\ge\tau\}$.
+Two organizations often need to compute on the records they share—such as checking whether their overlap reaches a clinical threshold $\tau$—while keeping both the matching records and the exact overlap count $|X\cap Y|$ secret. Two dedicated two-party maliciously secure circuit private set intersection (Circuit-PSI) protocols, McPSI (PETS'25) and SH-DOPRF (ACM~CCS'26), decide membership by comparing shuffled pseudorandom tags in the clear, which exposes $|X\cap Y|$ even when the agreed downstream output is a single threshold bit $\ind\{|X\cap Y|\ge\tau\}$.
 
 We present \ScalePSI, to our knowledge the first dedicated two-party maliciously secure Circuit-PSI protocol that hides $|X\cap Y|$ while delivering SPDZ-authenticated secret shares of matched keys and binary match indicators in Alice's original input order. Its core idea is to encode each database bucket as one polynomial and share a single vector of masked coefficients across every query assigned to that bucket, paired with compact algebraic consistency checks and a five-layer full-field zero test. We prove single-session static malicious security with abort under the decisional Diffie--Hellman (DDH) assumption in the programmable random-oracle model by tracking the surviving mass of reused authentication keys under selective abort, with core lemmas mechanized in Lean~4.
 
-At $n=2^{16}$, \ScalePSI separates single-session, input-independent preprocessing (137.1~s on LAN in our baseline schedule) from an on-demand online join sending 14.87~MB—$58.3\%$ less than McPSI and $88.5\%$ less than published SH-DOPRF figures. Once preprocessing completes, its median isolated online runtime is 1.09~s on LAN, 3.09~s on 100~Mbps WAN, and 5.18~s on 50~Mbps WAN ($2.22\times$--$2.87\times$ faster online than McPSI across all three networks), whereas end-to-end join execution including baseline LAN preprocessing takes 139.0~s (139.1~s with a downstream threshold circuit).
+At $n=2^{16}$, the two parties can prepare for a single join before either knows its input. This costs 3.81~GB per session and took 151.1~s on LAN and 608.9--1,077.4~s on the two WAN profiles. The online join sends 14.87~MB, $58.3\%$ less than McPSI and $88.5\%$ less than the published SH-DOPRF figure. With preprocessing complete, median isolated join times were 1.09~s on LAN, 3.09~s on a 100~Mbps WAN, and 5.18~s on a 50~Mbps WAN ($2.22\times$--$2.87\times$ faster than McPSI). Starting from scratch, the LAN join took 154.5~s.
 \end{abstract}
 
 \begin{CCSXML}
@@ -123,5 +123,6 @@ At $n=2^{16}$, \ScalePSI separates single-session, input-independent preprocessi
 
 \appendix
 \input{sections/app_proofs}
+\input{sections/open_science}
 
 \end{document}
