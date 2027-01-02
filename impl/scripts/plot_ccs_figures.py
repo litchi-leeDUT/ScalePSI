@@ -312,23 +312,25 @@ def plot_fig2(D):
                  fontsize=6.9, fontweight="bold", color=C_OURS, bbox=badge_kw(),
                  arrowprops=dict(arrowstyle="-|>", color=C_OURS, lw=0.85, shrinkB=4))
 
-    # --- Panel (c): Full Dealer-Free Offline Time (log y) ---
+    # --- Panel (c): Baseline Dealer-Free Offline Time (log y) ---
     ax3.plot(xs, ours_off_s, "-o", color=C_OURS, label="ScalePSI (Ours)", zorder=5, markersize=5.8, **mk)
     ax3.plot(mc_off_xs, mc_off_s, "-s", color=C_MCPSI, label="McPSI (PETS'25)", zorder=4, markersize=5.2, **mk)
-    ax3.plot([14, 16], [mc_off_s[-1], 880], "--", color=C_MCPSI, linewidth=1.1, alpha=0.65, zorder=2)
-    ax3.scatter([16], [880], marker="X", s=70, color=C_ALERT, edgecolors="#FFFFFF", linewidths=0.5, zorder=6)
-    ax3.text(15.3, 1220, "OOM\n(>9.7 GiB)", ha="center", va="bottom",
-             fontsize=6.6, fontweight="bold", color=C_ALERT)
+    # Mark McPSI OOM at n=2^16 without plotting a synthetic y-value or connecting line
+    ax3.axvspan(15.55, 16.45, color="#FEE2E2", alpha=0.42, zorder=0)
+    ax3.text(16.0, 2100, "McPSI:\nOOM\n(>9.7 GiB)", ha="center", va="center",
+             fontsize=6.2, fontweight="bold", color=C_ALERT,
+             bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.18", fc="#FEF2F2", ec=C_ALERT, lw=0.65))
     ax3.plot(mp_off_xs, mp_off_s, "--D", color=C_MASCOT, label="MASCOT (32b)", zorder=4, markersize=5.0, **mk)
     ax3.set_yscale("log")
     ax3.set_xticks([6, 10, 12, 14, 16])
     ax3.set_xticklabels(["$2^6$", "$2^{10}$", "$2^{12}$", "$2^{14}$", "$2^{16}$"])
+    ax3.set_xlim(5.3, 16.75)
     ax3.set_ylim(1.0, 6200)
     ax3.set_xlabel("Input Set Size $n$")
     ax3.set_ylabel("Baseline Offline LAN Time (s)")
     ax3.set_title("(c) Dealer-Free Offline Scaling")
     style_axes(ax3, ygrid=True)
-    ax3.annotate("6.0–7.9× faster", xy=(14, ours_off_s[2]), xytext=(11.0, 2.1),
+    ax3.annotate("6.0–7.9× faster", xy=(14, ours_off_s[2]), xytext=(10.6, 2.1),
                  fontsize=6.7, fontweight="bold", color=C_OURS, bbox=badge_kw(),
                  arrowprops=dict(arrowstyle="-|>", color=C_OURS, lw=0.85, shrinkB=4))
 
