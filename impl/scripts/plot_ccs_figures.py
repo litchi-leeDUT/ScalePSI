@@ -325,7 +325,7 @@ def plot_fig2(D):
     ax3.set_xticklabels(["$2^6$", "$2^{10}$", "$2^{12}$", "$2^{14}$", "$2^{16}$"])
     ax3.set_ylim(1.0, 6200)
     ax3.set_xlabel("Input Set Size $n$")
-    ax3.set_ylabel("Full Offline LAN Time (s)")
+    ax3.set_ylabel("Baseline Offline LAN Time (s)")
     ax3.set_title("(c) Dealer-Free Offline Scaling")
     style_axes(ax3, ygrid=True)
     ax3.annotate("6.0–7.9× faster", xy=(14, ours_off_s[2]), xytext=(11.0, 2.1),
