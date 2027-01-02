@@ -67,7 +67,7 @@ Fig.~\ref{fig:arch} provides an end-to-end architectural overview of \ScalePSI a
   \node[bandlbl, fill=scaleBlue!12, text=scaleBlue, anchor=north west] at ([xshift=4pt, yshift=-2pt]onbox.south west) {Online Protocol (14.87~MB, 40 Parallel Rounds; Hidden $|X\cap Y|$)};
 \end{scope}
 \end{tikzpicture}}
-\caption{End-to-end architecture of \ScalePSI. Solid arrows denote online data flow; dashed arrows supply authenticated preprocessed correlations; colors distinguish offline preprocessing (slate), Alice's private inputs (amber), Bob's private inputs (plum), online authenticated steps (cobalt), and downstream SPDZ circuits (emerald).}\label{fig:arch}
+\caption{End-to-end architecture of \ScalePSI. Solid arrows denote online data flow; dashed arrows supply authenticated preprocessed correlations; colors distinguish offline preprocessing (slate), Alice's private inputs (amber), Bob's private inputs (plum), online authenticated steps (cobalt), and downstream SPDZ circuits (emerald, composing sequentially with independently provisioned output-domain triples; Section~\ref{sec:model}).}\label{fig:arch}
 \Description{Architecture block diagram showing offline preprocessing stages 1 to 3 feeding online stages 4 to 8 and downstream SPDZ threshold and weighted-sum circuits.}
 \end{figure*}
 

@@ -134,7 +134,7 @@ By Hall's theorem~\cite{hall}, Alice's cuckoo matching fails only if some $i$ bu
 
 \begin{table}[ht]
 \centering\footnotesize
-\caption{Concrete statistical and oracle loss upper bounds (outward rounded) entering Theorem~\ref{thm:main}.}\label{tab:loss}
+\caption{Concrete statistical and oracle loss upper bounds (outward rounded) entering Theorem~\ref{thm:main}, separating non-load cryptographic error from bucket-overflow load terms (computational hardness $\DDH(\mathcal{B})$ tracked separately).}\label{tab:loss}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
 Contribution & Alice corrupt & Bob corrupt\\
@@ -142,7 +142,8 @@ Contribution & Alice corrupt & Bob corrupt\\
 Window cost $\eps_{\rm win}$ & $2.444\cdot 10^{-19}$ & $1.359\cdot 10^{-19}$\\
 Two auxiliary shifts per comparison & $2^{-64}$ & $2^{-64}$\\
 Main table per comparison & $2^{-65}$ & $1/(2q)+q^{-65}$\\
-Total excluding DDH and both load terms & $7.986\cdot 10^{-19}$ & $5.276\cdot 10^{-19}$\\
+Non-load cryptographic/oracle subtotal & $7.986\cdot 10^{-19}$ & $5.276\cdot 10^{-19}$\\
+Bucket-overflow load terms ($2\delta_{\rm load}$) & $6.402\cdot 10^{-13}$ & $6.402\cdot 10^{-13}$\\
 Total excluding DDH ($\delta_{\rm reg}+2\eps_C+\delta_{\rm end}$) & $6.402008\cdot 10^{-13}$ & $6.402006\cdot 10^{-13}$\\
 \bottomrule
 \end{tabular*}
